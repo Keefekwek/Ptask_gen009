@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Croshine</title>
+    <meta name="description" content="Get in touch with Croshine. Send us a message, ask questions, or share your feedback about our handmade crochet products.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+                        <circle cx="25" cy="25" r="20" stroke="#F1C0E8" stroke-width="2" fill="none"/>
+                        <path d="M15 25C15 25 20 15 25 25C30 35 35 25 35 25" stroke="#F1C0E8" stroke-width="2" fill="none"/>
+                        <path d="M15 20C15 20 20 30 25 20C30 10 35 20 35 20" stroke="#F1C0E8" stroke-width="2" fill="none"/>
+                    </svg>
+                    <span>Croshine</span>
+                </a>
+            </div>
+            <nav>
+                <ul class="main-nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="custom-order.html">Custom Orders</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="account.html" class="icon-link"><i class="fas fa-user"></i></a>
+                <a href="cart.html" class="icon-link"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>Contact Us</h1>
+            <p>We'd love to hear from you</p>
+        </section>
+
+        <section class="contact-section">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2>Get in Touch</h2>
+                    <p>Have questions about our products, custom orders, or anything else? We're here to help! Fill out the form or use any of the contact methods below to reach out to us.</p>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Email</h3>
+                                <p>maru.aguilon.up@gmail.com</p>
+                                <p class="small-text">We typically respond within 24 hours</p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Phone</h3>
+                                <p>(+63) 968 207 1568</p>
+                                <p class="small-text">Monday to Friday, 9am - 5pm EST</p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Address</h3>
+                                <p>123 Lucao Street, Dagupan City</p>
+                                <p class="small-text">Studio visits by appointment only</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-contact">
+                        <h3>Connect With Us</h3>
+                        <p>Follow us on social media for updates, behind-the-scenes content, and crochet inspiration!</p>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                            <a href="#" class="social-icon" aria-label="Etsy"><i class="fab fa-etsy"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-container">
+                    <h2>Send Us a Message</h2>
+                    <form class="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Your Name*</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address*</label>
+                                <input type="email" id="email" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject*</label>
+                            <select id="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="product-inquiry">Product Inquiry</option>
+                                <option value="custom-order">Custom Order Question</option>
+                                <option value="order-status">Order Status</option>
+                                <option value="return">Return/Exchange</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message*</label>
+                            <textarea id="message" rows="5" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="order-number">Order Number (if applicable)</label>
+                            <input type="text" id="order-number">
+                        </div>
+                        <div class="form-group checkbox">
+                            <input type="checkbox" id="newsletter">
+                            <label for="newsletter">Subscribe to our newsletter for updates and special offers</label>
+                        </div>
+                        <button type="submit" class="btn primary-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <div class="faq-container">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-items">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>What are your shipping timeframes?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>In-stock items typically ship within 1-3 business days. Delivery times vary by location, but domestic orders usually arrive within 3-7 business days after shipping. Custom orders have longer lead times that will be communicated during the ordering process.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Do you ship internationally?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, we ship worldwide! International shipping rates and delivery times vary by country. Please note that any customs fees, taxes, or duties are the responsibility of the recipient.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>How do I care for my crochet items?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Most of our items can be gently hand washed with cold water and mild detergent, then laid flat to dry. Specific care instructions are included with each product. For amigurumi and decorative items, spot cleaning is recommended.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>What is your return policy?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We accept returns on non-custom, unused items within 14 days of delivery. Items must be in original condition and packaging. Custom orders cannot be returned unless there's a significant defect. Please contact us for return authorization before sending any items back.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Where are your products made?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>All our products are handmade with care in our studio in Craft City. We use high-quality, sustainably sourced yarns and materials to create each item. Nothing is mass-produced or outsourced.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="more-questions">
+                    <p>Don't see your question here? <a href="#contact-form-container">Contact us</a> and we'll be happy to help!</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="map-section">
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <p>Map Location: 123 Lucao Street, Dagupan City</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Croshine</h3>
+                <p>Handmade crochet items crafted with love and sustainable materials.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#" aria-label="Etsy"><i class="fab fa-etsy"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="products.html#accessories">Accessories</a></li>
+                    <li><a href="products.html#home-decor">Home Decor</a></li>
+                    <li><a href="products.html#toys">Toys & Amigurumi</a></li>
+                    <li><a href="products.html#wearables">Wearables</a></li>
+                    <li><a href="custom-order.html">Custom Orders</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Information</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="credits.html">Credits</a></li>
+                    <li><a href="#">Care Instructions</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-envelope"></i> maru.aguilon.up@gmail.com</p>
+                <p><i class="fas fa-phone"></i> (+63) 968 207 1568</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Lucao Street, Dagupan City</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Croshine. All rights reserved.</p>
+        </div>
+    </footer>
+<script src="js/croshine.js"></script>
+</body>
+</html>

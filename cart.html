@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Croshine</title>
+    <meta name="description" content="View and manage your shopping cart. Review items, quantities, and proceed to checkout.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+                        <circle cx="25" cy="25" r="20" stroke="#F1C0E8" stroke-width="2" fill="none"/>
+                        <path d="M15 25C15 25 20 15 25 25C30 35 35 25 35 25" stroke="#F1C0E8" stroke-width="2" fill="none"/>
+                        <path d="M15 20C15 20 20 30 25 20C30 10 35 20 35 20" stroke="#F1C0E8" stroke-width="2" fill="none"/>
+                    </svg>
+                    <span>Croshine</span>
+                </a>
+            </div>
+            <nav>
+                <ul class="main-nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="custom-order.html">Custom Orders</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="account.html" class="icon-link"><i class="fas fa-user"></i></a>
+                <a href="cart.html" class="icon-link active"><i class="fas fa-shopping-cart"></i><span class="cart-count">2</span></a>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>Your Shopping Cart</h1>
+            <p>Review your items and proceed to checkout</p>
+        </section>
+
+        <section class="cart-content">
+            <div class="cart-container">
+                <div class="cart-items">
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="cart-item">
+                                <td class="product-info">
+                                    <div class="cart-product-img product1-img"></div>
+                                    <div class="cart-product-details">
+                                        <h3>Pastel Rainbow Tote Bag</h3>
+                                        <p class="cart-product-variant">Color: Pastel Rainbow</p>
+                                    </div>
+                                </td>
+                                <td class="product-price">PHP 35.99</td>
+                                <td class="product-quantity">
+                                    <div class="quantity-selector">
+                                        <button class="quantity-btn minus" aria-label="Decrease quantity"><i class="fas fa-minus"></i></button>
+                                        <input type="number" min="1" value="1" max="10">
+                                        <button class="quantity-btn plus" aria-label="Increase quantity"><i class="fas fa-plus"></i></button>
+                                    </div>
+                                </td>
+                                <td class="product-total">PHP 35.99</td>
+                                <td class="product-actions">
+                                    <button class="remove-item" aria-label="Remove item"><i class="fas fa-trash-alt"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="cart-item">
+                                <td class="product-info">
+                                    <div class="cart-product-img product3-img"></div>
+                                    <div class="cart-product-details">
+                                        <h3>Bunny Amigurumi Toy</h3>
+                                        <p class="cart-product-variant">Color: Cream</p>
+                                    </div>
+                                </td>
+                                <td class="product-price">PHP 24.99</td>
+                                <td class="product-quantity">
+                                    <div class="quantity-selector">
+                                        <button class="quantity-btn minus" aria-label="Decrease quantity"><i class="fas fa-minus"></i></button>
+                                        <input type="number" min="1" value="1" max="10">
+                                        <button class="quantity-btn plus" aria-label="Increase quantity"><i class="fas fa-plus"></i></button>
+                                    </div>
+                                </td>
+                                <td class="product-total">PHP 24.99</td>
+                                <td class="product-actions">
+                                    <button class="remove-item" aria-label="Remove item"><i class="fas fa-trash-alt"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="cart-actions">
+                    <div class="coupon-section">
+                        <input type="text" placeholder="Coupon Code">
+                        <button class="btn secondary-btn">Apply Coupon</button>
+                    </div>
+                    <button class="btn outline-btn update-cart">Update Cart</button>
+                </div>
+                
+                <div class="empty-cart-message" style="display: none;">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h2>Your cart is empty</h2>
+                    <p>Looks like you haven't added any items to your cart yet.</p>
+                    <a href="products.html" class="btn primary-btn">Continue Shopping</a>
+                </div>
+            </div>
+            
+            <div class="order-summary">
+                <h2>Order Summary</h2>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>PHP 60.98</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>PHP 5.99</span>
+                </div>
+                <div class="summary-row discount" style="display: none;">
+                    <span>Discount</span>
+                    <span>-PHP 5.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span>PHP 66.97</span>
+                </div>
+                <div class="checkout-buttons">
+                    <button class="btn primary-btn checkout-btn">Proceed to Checkout</button>
+                    <a href="products.html" class="btn outline-btn continue-shopping">Continue Shopping</a>
+                </div>
+                <div class="payment-methods">
+                    <p>We accept:</p>
+                    <div class="payment-icons">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-amex"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="you-may-like">
+            <h2>You May Also Like</h2>
+            <div class="product-slider">
+                <article class="product-card">
+                    <div class="product-img product2-img"></div>
+                    <div class="product-details">
+                        <h3>Flower Coasters (Set of 4)</h3>
+                        <p class="price">PHP 18.50</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(28)</span>
+                        </div>
+                        <a href="product-detail-4.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-img product4-img"></div>
+                    <div class="product-details">
+                        <h3>Pastel Beanie Hat</h3>
+                        <p class="price">PHP 22.75</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(51)</span>
+                        </div>
+                        <a href="product-detail-10.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-img product7-img"></div>
+                    <div class="product-details">
+                        <h3>Plant Hanger</h3>
+                        <p class="price">PHP 24.99</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(19)</span>
+                        </div>
+                        <a href="product-detail-5.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Croshine</h3>
+                <p>Handmade crochet items crafted with love and sustainable materials.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#" aria-label="Etsy"><i class="fab fa-etsy"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="products.html#accessories">Accessories</a></li>
+                    <li><a href="products.html#home-decor">Home Decor</a></li>
+                    <li><a href="products.html#toys">Toys & Amigurumi</a></li>
+                    <li><a href="products.html#wearables">Wearables</a></li>
+                    <li><a href="custom-order.html">Custom Orders</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Information</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="credits.html">Credits</a></li>
+                    <li><a href="#">Care Instructions</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-envelope"></i> maru.aguilon.up@gmail.com</p>
+                <p><i class="fas fa-phone"></i> (+63) 968 207 1568</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Lucao Street, Dagupan City</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Croshine. All rights reserved.</p>
+        </div>
+    </footer>
+<script src="js/croshine.js"></script>
+</body>
+</html>

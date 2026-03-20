@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Croshine</title>
+    <meta name="description" content="Browse our collection of handmade crochet items including accessories, home decor, toys, and wearables.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+                        <circle cx="25" cy="25" r="20" stroke="#F1C0E8" stroke-width="2" fill="none"/>
+                        <path d="M15 25C15 25 20 15 25 25C30 35 35 25 35 25" stroke="#F1C0E8" stroke-width="2" fill="none"/>
+                        <path d="M15 20C15 20 20 30 25 20C30 10 35 20 35 20" stroke="#F1C0E8" stroke-width="2" fill="none"/>
+                    </svg>
+                    <span>Croshine</span>
+                </a>
+            </div>
+            <nav>
+                <ul class="main-nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html" class="active">Products</a></li>
+                    <li><a href="custom-order.html">Custom Orders</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="account.html" class="icon-link"><i class="fas fa-user"></i></a>
+                <a href="cart.html" class="icon-link"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>Products</h1>
+            <p>Browse our handcrafted crochet collection</p>
+        </section>
+
+        <section class="product-filter">
+            <div class="filter-container">
+                <div class="category-filter">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="#all" class="active">All Products</a></li>
+                        <li><a href="#accessories" id="accessories">Accessories</a></li>
+                        <li><a href="#home-decor" id="home-decor">Home Decor</a></li>
+                        <li><a href="#toys" id="toys">Toys & Amigurumi</a></li>
+                        <li><a href="#wearables" id="wearables">Wearables</a></li>
+                    </ul>
+                </div>
+                <div class="sort-filter">
+                    <label for="sort">Sort by:</label>
+                    <select id="sort" class="sort-select">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="newest">Newest</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-listing">
+            <div class="product-grid">
+                <!-- Accessories -->
+                <article class="product-card" data-category="accessories">
+                    <div class="product-img product1-img"></div>
+                    <div class="product-details">
+                        <h3>Pastel Rainbow Tote Bag</h3>
+                        <p class="price">PHP 35.99</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(42)</span>
+                        </div>
+                        <a href="product-detail-1.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </article>
+                <article class="product-card" data-category="accessories">
+                    <div class="product-img product5-img"></div>
+                    <div class="product-details">
+                        <h3>Floral Headband</h3>
+                        <p class="price">PHP 16.99</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(27)</span>
+                        </div>
+                        <a href="product-detail-2.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </article>
+                <article class="product-card" data-category="accessories">
+                    <div class="product-img product6-img"></div>
+                    <div class="product-details">
+                        <h3>Phone Pouch</h3>
+                        <p class="price">PHP 19.50</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(36)</span>
+                        </div>
+                        <a href="product-detail-3.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </article>
+
+                <!-- Home Decor -->
+                <article class="product-card" data-category="home-decor">
+                    <div class="product-img product2-img"></div>
+                    <div class="product-details">
+                        <h3>Flower Coasters (Set of 4)</h3>
+                        <p class="price">PHP 18.50</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(28)</span>
+                        </div>
+                        <a href="product-detail-4.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </article>
+                <article class="product-card" data-category="home-decor">
+                    <div class="product-img product7-img"></div>
+                    <div class="product-details">
+                        <h3>Plant Hanger</h3>
+                        <p class="price">PHP 24.99</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(19)</span>
+                        </div>
+                        <a href="product-detail-5.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </article>
+                <article class="product-card" data-category="home-decor">
+                    <div class="product-img product8-img"></div>
+                    <div class="product-details">
+                        <h3>Decorative Pillow Cover</h3>
+                        <p class="price">PHP 32.75</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(22)</span>
+                        </div>
+                        <a href="product-detail-6.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </article>
+
+                <!-- Toys -->
+                <article class="product-card" data-category="toys">
+                    <div class="product-img product3-img"></div>
+                    <div class="product-details">
+                        <h3>Bunny Amigurumi Toy</h3>
+                        <p class="price">PHP 24.99</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(36)</span>
+                        </div>
+                        <a href="product-detail-7.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </article>
+                <article class="product-card" data-category="toys">
+                    <div class="product-img product9-img"></div>
+                    <div class="product-details">
+                        <h3>Crochet Teddy Bear</h3>
+                        <p class="price">PHP 28.50</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(31)</span>
+                        </div>
+                        <a href="product-detail-8.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </article>
+                <article class="product-card" data-category="toys">
+                    <div class="product-img product10-img"></div>
+                    <div class="product-details">
+                        <h3>Dinosaur Plushie</h3>
+                        <p class="price">PHP 26.99</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(24)</span>
+                        </div>
+                        <a href="product-detail-9.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </article>
+
+                <!-- Wearables -->
+                <article class="product-card" data-category="wearables">
+                    <div class="product-img product4-img"></div>
+                    <div class="product-details">
+                        <h3>Pastel Beanie Hat</h3>
+                        <p class="price">PHP 22.75</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(51)</span>
+                        </div>
+                        <a href="product-detail-10.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </article>
+                <article class="product-card" data-category="wearables">
+                    <div class="product-img product11-img"></div>
+                    <div class="product-details">
+                        <h3>Fingerless Gloves</h3>
+                        <p class="price">PHP 19.99</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(17)</span>
+                        </div>
+                        <a href="product-detail-11.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </article>
+                <article class="product-card" data-category="wearables">
+                    <div class="product-img product12-img"></div>
+                    <div class="product-details">
+                        <h3>Cozy Scarf</h3>
+                        <p class="price">PHP 29.50</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(38)</span>
+                        </div>
+                        <a href="product-detail-12.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="pagination">
+            <div class="pagination-container">
+                <a href="#" class="pagination-arrow disabled"><i class="fas fa-chevron-left"></i></a>
+                <a href="#" class="pagination-number active">1</a>
+                <a href="#" class="pagination-number">2</a>
+                <a href="#" class="pagination-number">3</a>
+                <span class="pagination-dots">...</span>
+                <a href="#" class="pagination-number">6</a>
+                <a href="#" class="pagination-arrow"><i class="fas fa-chevron-right"></i></a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Croshine</h3>
+                <p>Handmade crochet items crafted with love and sustainable materials.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#" aria-label="Etsy"><i class="fab fa-etsy"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="products.html#accessories">Accessories</a></li>
+                    <li><a href="products.html#home-decor">Home Decor</a></li>
+                    <li><a href="products.html#toys">Toys & Amigurumi</a></li>
+                    <li><a href="products.html#wearables">Wearables</a></li>
+                    <li><a href="custom-order.html">Custom Orders</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Information</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="credits.html">Credits</a></li>
+                    <li><a href="#">Care Instructions</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-envelope"></i> maru.aguilon.up@gmail.com</p>
+                <p><i class="fas fa-phone"></i> (+63) 968 207 1568</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Lucao Street, Dagupan City</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Croshine. All rights reserved.</p>
+        </div>
+    </footer>
+<script src="js/croshine.js"></script>
+</body>
+</html>

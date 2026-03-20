@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Croshine</title>
+    <meta name="description" content="Learn about Croshine's story, mission, vision, and commitment to handmade crochet items.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+        }
+        .profile-image {
+            border-radius: var(--border-radius-lg);
+            background: linear-gradient(135deg, var(--color-primary-light), var(--color-secondary-light));
+            min-height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+        .profile-text h2 { color: var(--color-primary-dark); margin-bottom: 1rem; }
+        .profile-text p { color: var(--color-text-light); line-height: 1.8; margin-bottom: 1rem; }
+        .profile-details { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+        .profile-detail-item { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; color: var(--color-text-light); }
+        .profile-detail-item i { color: var(--color-primary-dark); width: 18px; text-align: center; }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            max-width: var(--container-max-width);
+            margin: 2.5rem auto 0;
+            padding: 0 var(--container-padding);
+        }
+        .stat-item { background: var(--color-card-bg); border-radius: var(--border-radius-lg); padding: 1.5rem; text-align: center; box-shadow: var(--shadow-sm); border: 1px solid var(--color-border-light); }
+        .stat-item .stat-num { font-size: 2rem; font-weight: 700; color: var(--color-primary-dark); display: block; }
+        .stat-item .stat-label { font-size: 0.8rem; color: var(--color-text-lighter); margin-top: 0.25rem; }
+
+        .section-divider { border: none; border-top: 1px solid var(--color-border-light); margin: 0; }
+
+        .vm-section { background-color: var(--color-light-bg); }
+        .vm-header { text-align: center; margin-bottom: 3rem; padding: 0 var(--container-padding); }
+        .vm-header h2 { color: var(--color-primary-dark); font-size: 2rem; }
+        .vm-header p { color: var(--color-text-light); max-width: 560px; margin: 0.5rem auto 0; }
+        .vm-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+        }
+        .vm-card { background: var(--color-card-bg); border-radius: var(--border-radius-lg); padding: 2.5rem; box-shadow: var(--shadow-md); border-top: 4px solid transparent; }
+        .vm-card.vision-card { border-top-color: var(--color-primary); }
+        .vm-card.mission-card { border-top-color: var(--color-secondary); }
+        .vm-card-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+        .vm-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+        .vision-card .vm-icon { background: var(--color-primary-light); color: var(--color-primary-dark); }
+        .mission-card .vm-icon { background: var(--color-secondary-light); color: var(--color-secondary-dark); }
+        .vm-card h3 { font-size: 1.4rem; color: var(--color-text); margin: 0; }
+        .vm-card .vm-tagline { font-style: italic; font-size: 1rem; color: var(--color-primary-dark); background: var(--color-primary-light); padding: 0.75rem 1rem; border-radius: var(--border-radius-md); margin-bottom: 1.25rem; line-height: 1.6; }
+        .vm-card p { color: var(--color-text-light); line-height: 1.8; margin-bottom: 1rem; }
+        .mission-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.5rem; }
+        .mission-list li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.9rem; color: var(--color-text-light); line-height: 1.6; }
+        .mission-list li i { color: var(--color-secondary-dark); margin-top: 3px; flex-shrink: 0; }
+
+        .values-section { padding: var(--spacing-xxl) 0; }
+        .values-header { text-align: center; margin-bottom: 2.5rem; padding: 0 var(--container-padding); }
+        .values-header h2 { color: var(--color-primary-dark); }
+        .values-header p { color: var(--color-text-light); max-width: 480px; margin: 0.5rem auto 0; }
+        .values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; max-width: var(--container-max-width); margin: 0 auto; padding: 0 var(--container-padding); }
+        .value-card { background: var(--color-card-bg); border-radius: var(--border-radius-lg); padding: 2rem 1.5rem; text-align: center; box-shadow: var(--shadow-sm); border: 1px solid var(--color-border-light); transition: transform var(--transition-medium), box-shadow var(--transition-medium); }
+        .value-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+        .value-card i { font-size: 2rem; margin-bottom: 1rem; display: block; }
+        .value-card:nth-child(1) i { color: #e05f7b; }
+        .value-card:nth-child(2) i { color: #5ba88a; }
+        .value-card:nth-child(3) i { color: #d4a017; }
+        .value-card:nth-child(4) i { color: #5b7bb5; }
+        .value-card h3 { font-size: 1rem; margin-bottom: 0.5rem; color: var(--color-text); }
+        .value-card p { font-size: 0.85rem; color: var(--color-text-light); line-height: 1.6; margin: 0; }
+
+        .story-section { background: var(--color-light-bg); }
+        .story-inner { max-width: var(--container-max-width); margin: 0 auto; padding: 0 var(--container-padding); display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .story-text h2 { color: var(--color-primary-dark); }
+        .story-text p { color: var(--color-text-light); line-height: 1.8; }
+        .story-process { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 1.5rem; }
+        .process-step { display: flex; gap: 1rem; align-items: flex-start; }
+        .step-num { width: 36px; height: 36px; background: var(--color-primary); color: var(--color-text); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0; }
+        .process-step p { margin: 0; font-size: 0.9rem; color: var(--color-text-light); line-height: 1.6; padding-top: 6px; }
+        .process-step strong { display: block; color: var(--color-text); margin-bottom: 2px; font-size: 0.9rem; }
+        .story-image { border-radius: var(--border-radius-lg); background: linear-gradient(135deg, var(--color-secondary-light), var(--color-accent-1)); min-height: 360px; display: flex; align-items: center; justify-content: center; font-size: 5rem; }
+
+        .section-label { display:inline-block; font-size:0.75rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; padding:6px 18px; border-radius:999px; margin-bottom:12px; }
+
+        @media (max-width: 768px) {
+            .profile-grid, .vm-grid, .story-inner { grid-template-columns: 1fr; }
+            .stats-row, .values-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+                        <circle cx="25" cy="25" r="20" stroke="#F1C0E8" stroke-width="2" fill="none"/>
+                        <path d="M15 25C15 25 20 15 25 25C30 35 35 25 35 25" stroke="#F1C0E8" stroke-width="2" fill="none"/>
+                        <path d="M15 20C15 20 20 30 25 20C30 10 35 20 35 20" stroke="#F1C0E8" stroke-width="2" fill="none"/>
+                    </svg>
+                    <span>Croshine</span>
+                </a>
+            </div>
+            <nav>
+                <ul class="main-nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="custom-order.html">Custom Orders</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="account.html" class="icon-link"><i class="fas fa-user"></i></a>
+                <a href="cart.html" class="icon-link"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="breadcrumb">
+        <div class="breadcrumb-container">
+            <a href="index.html">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>About Us</span>
+        </div>
+    </section>
+
+    <main>
+
+        <!-- COMPANY PROFILE -->
+        <section style="padding: var(--spacing-xxl) 0;">
+            <div style="text-align:center; margin-bottom:2.5rem; padding: 0 var(--container-padding);">
+                <span class="section-label" style="background:var(--color-primary-light); color:var(--color-primary-dark);">Company Profile</span>
+                <h1 style="font-size:2.5rem; color:var(--color-primary-dark); margin-bottom:0.5rem;">About Croshine</h1>
+                <p style="color:var(--color-text-light); font-size:1.1rem;">Crafting Joy, One Stitch at a Time</p>
+            </div>
+
+            <div class="profile-grid">
+                <div class="profile-image">🧶</div>
+                <div class="profile-text">
+                    <h2>Who We Are</h2>
+                    <p>Croshine is a homegrown Filipino handmade crochet brand founded in 2023 in Dagupan City, Pangasinan. We started as a passion project with a simple belief: that handcrafted items carry a special warmth and meaning that factory-made goods simply cannot replicate.</p>
+                    <p>We are an online-first shop serving customers across the Philippines, offering a carefully curated range of handcrafted crochet goods — from accessories and home décor to plush toys and wearables — all made from premium, sustainable yarns.</p>
+                    <p>Every item that leaves our hands is made with patience, creativity, and genuine care. We also welcome custom orders, turning your personal ideas into tangible, one-of-a-kind pieces.</p>
+                    <div class="profile-details">
+                        <div class="profile-detail-item"><i class="fas fa-map-marker-alt"></i><span>123 Lucao Street, Dagupan City, Pangasinan</span></div>
+                        <div class="profile-detail-item"><i class="fas fa-calendar-alt"></i><span>Founded in 2023</span></div>
+                        <div class="profile-detail-item"><i class="fas fa-store"></i><span>Online shop — ships nationwide across the Philippines</span></div>
+                        <div class="profile-detail-item"><i class="fas fa-envelope"></i><span>maru.aguilon.up@gmail.com</span></div>
+                        <div class="profile-detail-item"><i class="fas fa-phone"></i><span>(+63) 968 207 1568</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-item"><span class="stat-num">12+</span><span class="stat-label">Products Available</span></div>
+                <div class="stat-item"><span class="stat-num">4</span><span class="stat-label">Product Categories</span></div>
+                <div class="stat-item"><span class="stat-num">100%</span><span class="stat-label">Handcrafted</span></div>
+                <div class="stat-item"><span class="stat-num">⭐ 4.8</span><span class="stat-label">Customer Rating</span></div>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- VISION & MISSION -->
+        <section class="vm-section" style="padding: var(--spacing-xxl) 0;">
+            <div class="vm-header">
+                <span class="section-label" style="background:var(--color-secondary-light); color:var(--color-secondary-dark);">Our Direction</span>
+                <h2>Vision &amp; Mission</h2>
+                <p>The guiding principles behind every stitch we make and every decision we take as a brand.</p>
+            </div>
+
+            <div class="vm-grid">
+                <div class="vm-card vision-card">
+                    <div class="vm-card-header">
+                        <div class="vm-icon"><i class="fas fa-eye"></i></div>
+                        <h3>Our Vision</h3>
+                    </div>
+                    <p class="vm-tagline">"To weave warmth into every home, one handmade stitch at a time."</p>
+                    <p>Croshine envisions becoming the leading online destination for handmade crochet goods in the Philippines — a brand synonymous with quality craftsmanship, sustainability, and heartfelt creativity.</p>
+                    <p>We see a future where handmade artistry is celebrated, where every home has a piece crafted by human hands, and where Filipino crochet makers are empowered and recognized for their talent.</p>
+                </div>
+
+                <div class="vm-card mission-card">
+                    <div class="vm-card-header">
+                        <div class="vm-icon"><i class="fas fa-bullseye"></i></div>
+                        <h3>Our Mission</h3>
+                    </div>
+                    <p>Croshine is dedicated to creating high-quality, handcrafted crochet products that bring joy, warmth, and personality to our customers — while championing sustainable practices and supporting Filipino artisans.</p>
+                    <ul class="mission-list">
+                        <li><i class="fas fa-check-circle"></i> Craft premium, long-lasting handmade items with care and attention to detail</li>
+                        <li><i class="fas fa-check-circle"></i> Use eco-friendly, sustainable materials in all our products</li>
+                        <li><i class="fas fa-check-circle"></i> Offer personalized service and full custom-order flexibility</li>
+                        <li><i class="fas fa-check-circle"></i> Provide affordable, unique gifts for every occasion</li>
+                        <li><i class="fas fa-check-circle"></i> Build a community of crochet lovers across the Philippines</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- CORE VALUES -->
+        <section class="values-section">
+            <div class="values-header">
+                <h2>Our Core Values</h2>
+                <p>The principles that guide how we work and how we treat every customer and product.</p>
+            </div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Handmade with Love</h3>
+                    <p>Every stitch is crafted with genuine care and full attention to detail.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Eco-Friendly</h3>
+                    <p>We use sustainable yarns and recyclable packaging to reduce our environmental footprint.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-star"></i>
+                    <h3>Quality First</h3>
+                    <p>We never compromise on the quality of our materials or our craftsmanship.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Community Focused</h3>
+                    <p>We believe in building lasting relationships with our customers and supporting local makers.</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- COMPANY HISTORY -->
+        <section style="padding: var(--spacing-xxl) 0;">
+            <div style="text-align:center; margin-bottom:2.5rem; padding: 0 var(--container-padding);">
+                <span class="section-label" style="background:var(--color-accent-4); color:#a05a20;">Our Journey</span>
+                <h2 style="color:var(--color-primary-dark); font-size:2rem;">Company History</h2>
+                <p style="color:var(--color-text-light); max-width:560px; margin:0.5rem auto 0;">From a small passion project to a growing Filipino crochet brand — here is how Croshine came to be.</p>
+            </div>
+            <div style="max-width:var(--container-max-width); margin:0 auto; padding:0 var(--container-padding);">
+                <div class="story-process" style="max-width:700px; margin:0 auto;">
+                    <div class="process-step" style="background:var(--color-card-bg); border-radius:var(--border-radius-lg); padding:1.5rem; box-shadow:var(--shadow-sm); border-left:4px solid var(--color-primary);">
+                        <div class="step-num" style="background:var(--color-primary); min-width:64px; border-radius:var(--border-radius-md); font-size:0.75rem; height:auto; padding:4px 0;">2022</div>
+                        <p style="padding-top:0;"><strong>The Spark</strong>Co-founder Mark Bryan Aguilon discovered crochet during the pandemic as a way to cope with stress. What started as a hobby quickly turned into a creative obsession — gifting handmade pieces to friends and family who marveled at the craftsmanship.</p>
+                    </div>
+                    <div class="process-step" style="background:var(--color-card-bg); border-radius:var(--border-radius-lg); padding:1.5rem; box-shadow:var(--shadow-sm); border-left:4px solid var(--color-secondary);">
+                        <div class="step-num" style="background:var(--color-secondary); min-width:64px; border-radius:var(--border-radius-md); font-size:0.75rem; height:auto; padding:4px 0;">Early 2023</div>
+                        <p style="padding-top:0;"><strong>The Founding</strong>Together with Royal Rex Royulada, Mark Bryan officially founded Croshine in Dagupan City, Pangasinan. The name "Croshine" blends "crochet" and "sunshine" — reflecting the brand's warm, joyful identity. The business launched as an online shop, accepting orders through social media.</p>
+                    </div>
+                    <div class="process-step" style="background:var(--color-card-bg); border-radius:var(--border-radius-lg); padding:1.5rem; box-shadow:var(--shadow-sm); border-left:4px solid var(--color-accent-1);">
+                        <div class="step-num" style="background:var(--color-accent-1); color:#333; min-width:64px; border-radius:var(--border-radius-md); font-size:0.75rem; height:auto; padding:4px 0;">Mid 2023</div>
+                        <p style="padding-top:0;"><strong>Growing the Collection</strong>After early positive feedback, Croshine expanded beyond simple accessories to include home décor, amigurumi toys, and wearables. The team grew to include Design Consultants and Content Writers who helped shape the brand's visual identity.</p>
+                    </div>
+                    <div class="process-step" style="background:var(--color-card-bg); border-radius:var(--border-radius-lg); padding:1.5rem; box-shadow:var(--shadow-sm); border-left:4px solid var(--color-primary-dark);">
+                        <div class="step-num" style="background:var(--color-primary-dark); min-width:64px; border-radius:var(--border-radius-md); font-size:0.75rem; height:auto; padding:4px 0;">Late 2023</div>
+                        <p style="padding-top:0;"><strong>Custom Orders Launch</strong>Croshine introduced its custom-order service, allowing customers to request personalized crochet pieces for gifts, events, and special occasions. This became one of the brand's most beloved offerings.</p>
+                    </div>
+                    <div class="process-step" style="background:var(--color-card-bg); border-radius:var(--border-radius-lg); padding:1.5rem; box-shadow:var(--shadow-sm); border-left:4px solid var(--color-secondary-dark);">
+                        <div class="step-num" style="background:var(--color-secondary-dark); min-width:64px; border-radius:var(--border-radius-md); font-size:0.75rem; height:auto; padding:4px 0;">2024–Present</div>
+                        <p style="padding-top:0;"><strong>Building the Brand</strong>Croshine launched its official website to better serve customers nationwide. With over 12 products across 4 categories and a 4.8-star customer rating, Croshine continues to grow as one of Pangasinan's most loved handmade crochet brands.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- FOUNDERS & KEY PERSONS -->
+        <section style="padding: var(--spacing-xxl) 0; background:var(--color-light-bg);">
+            <div style="text-align:center; margin-bottom:2.5rem; padding: 0 var(--container-padding);">
+                <span class="section-label" style="background:var(--color-primary-light); color:var(--color-primary-dark);">The People Behind Croshine</span>
+                <h2 style="color:var(--color-primary-dark); font-size:2rem;">Founders &amp; Key Persons</h2>
+                <p style="color:var(--color-text-light); max-width:560px; margin:0.5rem auto 0;">Meet the passionate team who built Croshine from the ground up.</p>
+            </div>
+            <div style="max-width:var(--container-max-width); margin:0 auto; padding:0 var(--container-padding); display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:2rem;">
+
+                <div class="vm-card" style="border-top-color:var(--color-primary); text-align:center;">
+                    <div style="width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg, var(--color-primary-light), var(--color-primary)); display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; font-size:2rem;">👤</div>
+                    <h3 style="color:var(--color-primary-dark); margin-bottom:0.25rem;">Mark Bryan R. Aguilon</h3>
+                    <p style="font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--color-secondary-dark); margin-bottom:1rem;">Co-Founder &amp; Lead Developer</p>
+                    <p style="font-size:0.9rem; color:var(--color-text-light); line-height:1.7;">Mark Bryan is the creative heart of Croshine. A BSIT student with a passion for both technology and handcraft, he discovered crochet in 2022 and turned that passion into a business. He oversees product development, website management, and brand direction.</p>
+                </div>
+
+                <div class="vm-card" style="border-top-color:var(--color-secondary); text-align:center;">
+                    <div style="width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg, var(--color-secondary-light), var(--color-secondary)); display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; font-size:2rem;">👤</div>
+                    <h3 style="color:var(--color-primary-dark); margin-bottom:0.25rem;">Royal Rex B. Royulada</h3>
+                    <p style="font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--color-secondary-dark); margin-bottom:1rem;">Co-Founder &amp; Lead Developer</p>
+                    <p style="font-size:0.9rem; color:var(--color-text-light); line-height:1.7;">Royal Rex co-founded Croshine alongside Mark Bryan, bringing strong technical and organizational skills to the business. He plays a key role in the website's architecture, ensuring a seamless shopping experience for every customer.</p>
+                </div>
+
+                <div class="vm-card" style="border-top-color:#d4a017; text-align:center;">
+                    <div style="width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg, #fdf3c7, #d4a017); display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; font-size:2rem;">👤</div>
+                    <h3 style="color:var(--color-primary-dark); margin-bottom:0.25rem;">Zoe Almonte &amp; Princess Anne Pinzon</h3>
+                    <p style="font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--color-secondary-dark); margin-bottom:1rem;">Design Consultants</p>
+                    <p style="font-size:0.9rem; color:var(--color-text-light); line-height:1.7;">Zoe and Princess Anne are responsible for Croshine's visual identity. From the warm color palette to the clean, cohesive layout, their eye for design ensures every page feels welcoming, professional, and on-brand.</p>
+                </div>
+
+                <div class="vm-card" style="border-top-color:#5b7bb5; text-align:center;">
+                    <div style="width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg, #dce8f5, #5b7bb5); display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; font-size:2rem;">👤</div>
+                    <h3 style="color:var(--color-primary-dark); margin-bottom:0.25rem;">Leinard Soriano &amp; Rany Torio</h3>
+                    <p style="font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--color-secondary-dark); margin-bottom:1rem;">Content Writers</p>
+                    <p style="font-size:0.9rem; color:var(--color-text-light); line-height:1.7;">Leinard and Rany craft the words behind Croshine's story. From product descriptions to brand copy, they ensure every piece of content is clear, engaging, and true to the Croshine voice — warm, creative, and approachable.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- OUR PROCESS -->
+        <section class="story-section" style="padding: var(--spacing-xxl) 0;">
+            <div class="story-inner">
+                <div class="story-text">
+                    <span class="section-label" style="background:var(--color-accent-4); color:#a05a20;">How We Work</span>
+                    <h2>Our Process</h2>
+                    <p>Each Croshine item goes through a careful process before it reaches your hands. We take pride in every step — from material sourcing to final packaging.</p>
+                    <div class="story-process">
+                        <div class="process-step">
+                            <div class="step-num">1</div>
+                            <p><strong>Sourcing Materials</strong>We select only premium, eco-friendly yarns and hypoallergenic stuffing for our products.</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-num">2</div>
+                            <p><strong>Handcrafting</strong>Each piece is crocheted by hand using time-honored techniques and original patterns.</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-num">3</div>
+                            <p><strong>Quality Check</strong>Every finished item is inspected to ensure it meets our standards before shipping.</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-num">4</div>
+                            <p><strong>Careful Packaging</strong>Orders are packed with care using minimal, recyclable materials — and a care instruction card included.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-image">🪡</div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Croshine</h3>
+                <p>Handmade crochet items crafted with love and sustainable materials.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#" aria-label="Etsy"><i class="fab fa-etsy"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="products.html#accessories">Accessories</a></li>
+                    <li><a href="products.html#home-decor">Home Decor</a></li>
+                    <li><a href="products.html#toys">Toys & Amigurumi</a></li>
+                    <li><a href="products.html#wearables">Wearables</a></li>
+                    <li><a href="custom-order.html">Custom Orders</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Information</h3>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="credits.html">Credits</a></li>
+                    <li><a href="care-instruction.html">Care Instructions</a></li>
+                    <li><a href="shipping-and-returns.html">Shipping & Returns</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-envelope"></i> maru.aguilon.up@gmail.com</p>
+                <p><i class="fas fa-phone"></i> (+63) 968 207 1568</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Lucao Street, Dagupan City</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Croshine. All rights reserved.</p>
+        </div>
+    </footer>
+
+    
+<script src="js/croshine.js"></script>
+</body>
+</html>

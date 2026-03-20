@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Reviews — Croshine</title>
+  <meta name="description" content="Read customer reviews about our handmade crochet products.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ── REVIEWS PAGE STYLES ──────────────────────── */
+
+    /* Hero banner */
+    .reviews-hero {
+      background: linear-gradient(135deg, var(--color-dark-bg) 0%, #3a1a32 100%);
+      padding: 64px var(--container-padding) 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .reviews-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 60% 50%, rgba(212,165,201,.12) 0%, transparent 65%);
+    }
+    .reviews-hero-inner { position: relative; max-width: 640px; margin: 0 auto; }
+    .reviews-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 500;
+      color: #fff;
+      margin-bottom: .75rem;
+      line-height: 1.1;
+    }
+    .reviews-hero p { color: rgba(255,255,255,.55); font-size: 1.05rem; margin: 0; }
+
+    /* Rating overview bar */
+    .rating-overview {
+      background: var(--color-card-bg);
+      border-bottom: 1px solid var(--color-border);
+      padding: 2.5rem var(--container-padding);
+    }
+    .rating-overview-inner {
+      max-width: var(--container-max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    /* Big score */
+    .score-block { text-align: center; }
+    .score-num {
+      font-family: var(--font-display);
+      font-size: 5rem;
+      font-weight: 600;
+      color: var(--color-primary-dark);
+      line-height: 1;
+      display: block;
+    }
+    .score-stars { color: #C9962E; font-size: 1.1rem; display: flex; gap: 3px; justify-content: center; margin: .4rem 0 .5rem; }
+    .score-count { font-size: .82rem; color: var(--color-text-lighter); }
+
+    /* Breakdown bars */
+    .breakdown-bars { display: flex; flex-direction: column; gap: .55rem; }
+    .bar-row { display: flex; align-items: center; gap: .75rem; }
+    .bar-label { font-size: .8rem; color: var(--color-text-light); width: 46px; flex-shrink: 0; text-align: right; }
+    .bar-track { flex: 1; height: 10px; background: var(--color-border); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--color-primary), var(--color-primary-dark)); border-radius: 99px; transition: width .6s ease; }
+    .bar-count { font-size: .8rem; color: var(--color-text-lighter); width: 28px; flex-shrink: 0; }
+
+    /* Summary tags */
+    .summary-tags { display: flex; flex-direction: column; gap: .75rem; align-items: flex-start; }
+    .summary-tag {
+      display: flex; align-items: center; gap: .6rem;
+      background: var(--color-light-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-pill);
+      padding: .5rem 1rem;
+      font-size: .82rem; font-weight: 500;
+      color: var(--color-text-light);
+    }
+    .summary-tag i { color: var(--color-primary-dark); font-size: .85rem; }
+
+    /* Filter bar */
+    .review-filter-bar {
+      background: var(--color-light-bg);
+      border-bottom: 1px solid var(--color-border);
+      padding: 1rem var(--container-padding);
+    }
+    .review-filter-inner {
+      max-width: var(--container-max-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .filter-label { font-size: .78rem; font-weight: 600; color: var(--color-text-lighter); text-transform: uppercase; letter-spacing: .08em; }
+    .filter-select {
+      padding: .42rem .9rem;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-pill);
+      background: var(--color-card-bg);
+      font-size: .85rem;
+      color: var(--color-text);
+      cursor: pointer;
+    }
+    .filter-select:focus { outline: none; border-color: var(--color-primary-dark); }
+
+    /* Reviews layout - full width list only */
+    .reviews-body {
+      max-width: var(--container-max-width);
+      margin: 0 auto;
+      padding: 3rem var(--container-padding) 4rem;
+    }
+
+    /* Review cards */
+    .review-list-wrap { display: flex; flex-direction: column; gap: 0; }
+    .review-card {
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 1rem;
+      transition: box-shadow var(--transition-fast);
+    }
+    .review-card:hover { box-shadow: var(--shadow-md); }
+
+    .review-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      gap: 1rem;
+    }
+    .reviewer-row { display: flex; align-items: center; gap: .75rem; }
+    .rev-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      color: var(--color-dark-bg);
+      font-weight: 700; font-size: .9rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .rev-name { font-size: .9rem; font-weight: 600; color: var(--color-text); line-height: 1.2; }
+    .rev-date { font-size: .78rem; color: var(--color-text-lighter); }
+
+    .rev-product-tag {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: var(--color-primary-light);
+      color: var(--color-primary-dark);
+      font-size: .75rem; font-weight: 600;
+      padding: .3rem .75rem;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .rev-stars { color: #C9962E; font-size: .85rem; display: flex; gap: 2px; margin-bottom: .6rem; }
+
+    .rev-title { font-family: var(--font-body); font-size: 1rem; font-weight: 600; color: var(--color-text); margin-bottom: .5rem; }
+    .rev-body { font-size: .9rem; color: var(--color-text-light); line-height: 1.78; margin-bottom: 1.25rem; }
+    .rev-body p { margin-bottom: .5rem; }
+    .rev-body p:last-child { margin-bottom: 0; }
+
+    .rev-helpful {
+      display: flex; align-items: center; gap: .75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--color-border-light);
+      font-size: .8rem; color: var(--color-text-lighter);
+    }
+    .helpful-btn {
+      display: inline-flex; align-items: center; gap: .35rem;
+      padding: .3rem .8rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-border);
+      font-size: .78rem; color: var(--color-text-light);
+      cursor: pointer; background: transparent;
+      transition: all var(--transition-fast);
+    }
+    .helpful-btn:hover { border-color: var(--color-primary-dark); color: var(--color-primary-dark); background: var(--color-primary-light); }
+    .helpful-btn.active { background: var(--color-primary-light); border-color: var(--color-primary); color: var(--color-primary-dark); }
+
+    /* Pagination row */
+    .rev-pagination {
+      display: flex; justify-content: center; gap: .4rem;
+      margin-top: 1.5rem; padding-top: 1.5rem;
+      border-top: 1px solid var(--color-border-light);
+    }
+    .pg-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      font-size: .875rem;
+      color: var(--color-text-light);
+      border: 1.5px solid transparent;
+      cursor: pointer; background: transparent;
+      transition: all var(--transition-fast);
+    }
+    .pg-btn:hover, .pg-btn.active { background: var(--color-primary-light); border-color: var(--color-primary); color: var(--color-primary-dark); font-weight: 600; }
+    .pg-btn.disabled { opacity: .35; pointer-events: none; }
+
+    /* Write Review — full width bottom section */
+    .write-review-section {
+      background: var(--color-light-bg);
+      border-top: 1px solid var(--color-border);
+      padding: 4rem var(--container-padding) 5rem;
+    }
+    .write-review-inner { max-width: 760px; margin: 0 auto; }
+    .write-review-header { text-align: center; margin-bottom: 2rem; }
+    .write-review-header h2 {
+      font-family: var(--font-display);
+      font-size: 2.2rem; font-weight: 500;
+      color: var(--color-primary-dark); margin-bottom: .4rem;
+    }
+    .write-review-header p { font-size: .95rem; color: var(--color-text-light); }
+    .write-panel {
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .wp-group { margin-bottom: 1.1rem; }
+    .wp-label {
+      display: block;
+      font-size: .78rem; font-weight: 600;
+      color: var(--color-text);
+      margin-bottom: .4rem;
+      letter-spacing: .02em;
+    }
+    .wp-input, .wp-select, .wp-textarea {
+      width: 100%;
+      padding: .6rem .85rem;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-card-bg);
+      font-size: .875rem;
+      transition: border-color var(--transition-fast);
+    }
+    .wp-input:focus, .wp-select:focus, .wp-textarea:focus {
+      outline: none; border-color: var(--color-primary-dark);
+      box-shadow: 0 0 0 3px rgba(155,94,135,.1);
+    }
+    .wp-textarea { resize: vertical; min-height: 100px; }
+
+    /* Interactive star picker */
+    .star-picker { display: flex; gap: 6px; font-size: 1.5rem; cursor: pointer; }
+    .star-picker i { color: #ddd; transition: color var(--transition-fast); }
+    .star-picker i.lit { color: #C9962E; }
+
+    .wp-submit {
+      width: 100%;
+      padding: .8rem;
+      background: var(--color-dark-bg);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-pill);
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      margin-top: .5rem;
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
+    }
+    .wp-submit:hover { background: var(--color-primary-dark); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(155,94,135,.3); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .rating-overview-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .summary-tags { flex-direction: row; flex-wrap: wrap; }
+      .write-panel { padding: 1.5rem; }
+    }
+    @media (max-width: 600px) {
+      .write-panel > div { grid-template-columns: 1fr !important; }
+      .review-card-top { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <a href="index.html">
+          <svg width="34" height="34" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="25" cy="25" r="20" stroke="#D4A5C9" stroke-width="2" fill="none"/>
+            <path d="M15 25C15 25 20 15 25 25C30 35 35 25 35 25" stroke="#D4A5C9" stroke-width="2.2" fill="none"/>
+            <path d="M15 20C15 20 20 30 25 20C30 10 35 20 35 20" stroke="#9B5E87" stroke-width="2.2" fill="none"/>
+          </svg>
+          <span>Croshine</span>
+        </a>
+      </div>
+      <nav>
+        <ul class="main-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="custom-order.html">Custom Orders</a></li>
+          <li><a href="reviews.html" class="active">Reviews</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="user-actions">
+        <a href="account.html" class="icon-link"><i class="fas fa-user"></i></a>
+        <a href="cart.html" class="icon-link"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></a>
+      </div>
+      <div class="mobile-menu-toggle"><i class="fas fa-bars"></i></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <div class="reviews-hero">
+      <div class="reviews-hero-inner">
+        <h1>Customer Reviews</h1>
+        <p>Real experiences from our community of happy customers</p>
+      </div>
+    </div>
+
+    <!-- RATING OVERVIEW -->
+    <div class="rating-overview">
+      <div class="rating-overview-inner">
+        <div class="score-block">
+          <span class="score-num">4.8</span>
+          <div class="score-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+          </div>
+          <span class="score-count">Based on 186 reviews</span>
+        </div>
+
+        <div class="breakdown-bars">
+          <div class="bar-row">
+            <span class="bar-label">5 ★</span>
+            <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
+            <span class="bar-count">140</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">4 ★</span>
+            <div class="bar-track"><div class="bar-fill" style="width:18%"></div></div>
+            <span class="bar-count">33</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">3 ★</span>
+            <div class="bar-track"><div class="bar-fill" style="width:5%"></div></div>
+            <span class="bar-count">9</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">2 ★</span>
+            <div class="bar-track"><div class="bar-fill" style="width:2%"></div></div>
+            <span class="bar-count">3</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">1 ★</span>
+            <div class="bar-track"><div class="bar-fill" style="width:1%"></div></div>
+            <span class="bar-count">1</span>
+          </div>
+        </div>
+
+        <div class="summary-tags">
+          <div class="summary-tag"><i class="fas fa-check-circle"></i> 98% recommend</div>
+          <div class="summary-tag"><i class="fas fa-shipping-fast"></i> Fast shipping</div>
+          <div class="summary-tag"><i class="fas fa-star"></i> Top quality</div>
+          <div class="summary-tag"><i class="fas fa-heart"></i> Great packaging</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="review-filter-bar">
+      <div class="review-filter-inner">
+        <span class="filter-label">Filter:</span>
+        <select class="filter-select" id="sort-reviews">
+          <option value="newest">Newest First</option>
+          <option value="highest">Highest Rated</option>
+          <option value="lowest">Lowest Rated</option>
+          <option value="helpful">Most Helpful</option>
+        </select>
+        <select class="filter-select" id="filter-product">
+          <option value="all">All Products</option>
+          <option value="tote">Tote Bag</option>
+          <option value="amigurumi">Amigurumi Toys</option>
+          <option value="coasters">Coasters</option>
+          <option value="hats">Hats & Beanies</option>
+          <option value="custom">Custom Orders</option>
+        </select>
+        <select class="filter-select" id="filter-rating">
+          <option value="all">All Ratings</option>
+          <option value="5">5 Stars</option>
+          <option value="4">4 Stars</option>
+          <option value="3">3 Stars</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- REVIEWS BODY: List + Write Panel -->
+    <div class="reviews-body">
+
+      <!-- LEFT: Review list -->
+      <div class="review-list-wrap review-list">
+
+        <article class="review-card">
+          <div class="review-card-top">
+            <div class="reviewer-row">
+              <div class="rev-avatar">E</div>
+              <div>
+                <div class="rev-name">Emma R.</div>
+                <div class="rev-date">October 12, 2023</div>
+              </div>
+            </div>
+            <span class="rev-product-tag"><i class="fas fa-tag"></i> Pastel Rainbow Tote Bag</span>
+          </div>
+          <div class="rev-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <div class="rev-title">Absolutely Perfect!</div>
+          <div class="rev-body">
+            <p>This tote bag exceeded all my expectations! The colors are vibrant and exactly as shown in photos. Stitching is incredibly neat and the bag is surprisingly sturdy — I've been using it for grocery shopping with no problems.</p>
+            <p>Shipping was fast and came in eco-friendly packaging which I really appreciated. Will definitely order more!</p>
+          </div>
+          <div class="rev-helpful">
+            <span>Helpful?</span>
+            <button class="helpful-btn"><i class="fas fa-thumbs-up"></i> Yes (24)</button>
+            <button class="helpful-btn"><i class="fas fa-thumbs-down"></i> No (2)</button>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-card-top">
+            <div class="reviewer-row">
+              <div class="rev-avatar">M</div>
+              <div>
+                <div class="rev-name">Michael T.</div>
+                <div class="rev-date">October 8, 2023</div>
+              </div>
+            </div>
+            <span class="rev-product-tag"><i class="fas fa-tag"></i> Bunny Amigurumi Toy</span>
+          </div>
+          <div class="rev-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <div class="rev-title">Daughter loves it!</div>
+          <div class="rev-body">
+            <p>Bought the bunny for my daughter's 5th birthday — she absolutely adores it! The craftsmanship is amazing, so soft and cuddly. It's quickly become her favorite bedtime companion. Details on the face are adorable and quality is excellent.</p>
+          </div>
+          <div class="rev-helpful">
+            <span>Helpful?</span>
+            <button class="helpful-btn"><i class="fas fa-thumbs-up"></i> Yes (18)</button>
+            <button class="helpful-btn"><i class="fas fa-thumbs-down"></i> No (0)</button>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-card-top">
+            <div class="reviewer-row">
+              <div class="rev-avatar">S</div>
+              <div>
+                <div class="rev-name">Sarah L.</div>
+                <div class="rev-date">September 30, 2023</div>
+              </div>
+            </div>
+            <span class="rev-product-tag"><i class="fas fa-tag"></i> Custom Tote Bag</span>
+          </div>
+          <div class="rev-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <div class="rev-title">Amazing Custom Order Experience</div>
+          <div class="rev-body">
+            <p>Ordered a custom tote with my initials and specific colors. The entire process was smooth — the designer sent progress pictures and asked for feedback all throughout.</p>
+            <p>The finished bag exceeded my expectations. Colors are vibrant and stitching is perfect. Definitely ordering again!</p>
+          </div>
+          <div class="rev-helpful">
+            <span>Helpful?</span>
+            <button class="helpful-btn"><i class="fas fa-thumbs-up"></i> Yes (32)</button>
+            <button class="helpful-btn"><i class="fas fa-thumbs-down"></i> No (1)</button>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-card-top">
+            <div class="reviewer-row">
+              <div class="rev-avatar">J</div>
+              <div>
+                <div class="rev-name">Jessica K.</div>
+                <div class="rev-date">September 25, 2023</div>
+              </div>
+            </div>
+            <span class="rev-product-tag"><i class="fas fa-tag"></i> Flower Coasters (Set of 4)</span>
+          </div>
+          <div class="rev-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <div class="rev-title">Beautiful addition to my coffee table</div>
+          <div class="rev-body">
+            <p>These coasters are absolutely beautiful! I love the flower design and pastel colors — they fit perfectly in my living room. Not just pretty but also very functional. They absorb moisture well and protect my wooden table. A perfect housewarming gift too!</p>
+          </div>
+          <div class="rev-helpful">
+            <span>Helpful?</span>
+            <button class="helpful-btn"><i class="fas fa-thumbs-up"></i> Yes (15)</button>
+            <button class="helpful-btn"><i class="fas fa-thumbs-down"></i> No (0)</button>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-card-top">
+            <div class="reviewer-row">
+              <div class="rev-avatar">A</div>
+              <div>
+                <div class="rev-name">Alex P.</div>
+                <div class="rev-date">September 18, 2023</div>
+              </div>
+            </div>
+            <span class="rev-product-tag"><i class="fas fa-tag"></i> Pastel Beanie Hat</span>
+          </div>
+          <div class="rev-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
+          <div class="rev-title">Cozy and Cute</div>
+          <div class="rev-body">
+            <p>Super comfortable and the pastel color is perfect for spring. Well-made and keeps my head warm without being too hot. Only 4 stars because it's a bit bigger than I expected — but I still love it!</p>
+          </div>
+          <div class="rev-helpful">
+            <span>Helpful?</span>
+            <button class="helpful-btn"><i class="fas fa-thumbs-up"></i> Yes (8)</button>
+            <button class="helpful-btn"><i class="fas fa-thumbs-down"></i> No (1)</button>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-card-top">
+            <div class="reviewer-row">
+              <div class="rev-avatar">L</div>
+              <div>
+                <div class="rev-name">Laura M.</div>
+                <div class="rev-date">September 10, 2023</div>
+              </div>
+            </div>
+            <span class="rev-product-tag"><i class="fas fa-tag"></i> Plant Hanger</span>
+          </div>
+          <div class="rev-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></div>
+          <div class="rev-title">Nice but too small for my pot</div>
+          <div class="rev-body">
+            <p>Beautifully made with lovely colors, but it was too small for my plant pot. My fault for not reading the dimensions carefully! The quality is genuinely good — I'll just find a smaller pot to pair with it.</p>
+          </div>
+          <div class="rev-helpful">
+            <span>Helpful?</span>
+            <button class="helpful-btn"><i class="fas fa-thumbs-up"></i> Yes (12)</button>
+            <button class="helpful-btn"><i class="fas fa-thumbs-down"></i> No (3)</button>
+          </div>
+        </article>
+
+        <!-- Pagination -->
+        <div class="rev-pagination">
+          <button class="pg-btn disabled"><i class="fas fa-chevron-left"></i></button>
+          <button class="pg-btn active">1</button>
+          <button class="pg-btn">2</button>
+          <button class="pg-btn">3</button>
+          <span style="padding:0 .25rem;color:var(--color-text-lighter);align-self:center">…</span>
+          <button class="pg-btn">8</button>
+          <button class="pg-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- WRITE A REVIEW — Full Width Section -->
+  <section class="write-review-section">
+    <div class="write-review-inner">
+      <div class="write-review-header">
+        <h2>Write a Review</h2>
+        <p>Share your experience with the Croshine community</p>
+      </div>
+      <div class="write-panel">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.1rem;">
+          <div class="wp-group">
+            <label class="wp-label">Your Name *</label>
+            <input type="text" id="gr-name" class="wp-input" placeholder="e.g. Maria S.">
+          </div>
+          <div class="wp-group">
+            <label class="wp-label">Product *</label>
+            <select id="gr-product" class="wp-select">
+              <option value="">— Select a product —</option>
+              <option value="1">Pastel Rainbow Tote Bag</option>
+              <option value="4">Flower Coasters (Set of 4)</option>
+              <option value="7">Bunny Amigurumi Toy</option>
+              <option value="10">Pastel Beanie Hat</option>
+              <option value="2">Floral Headband</option>
+              <option value="3">Phone Pouch</option>
+              <option value="5">Plant Hanger</option>
+              <option value="6">Decorative Pillow Cover</option>
+              <option value="8">Crochet Teddy Bear</option>
+              <option value="9">Dinosaur Plushie</option>
+              <option value="11">Fingerless Gloves</option>
+              <option value="12">Cozy Scarf</option>
+            </select>
+          </div>
+          <div class="wp-group" style="grid-column:1/-1;">
+            <label class="wp-label">Rating *</label>
+            <div id="gr-stars" class="star-picker">
+              <i class="far fa-star" data-val="1"></i>
+              <i class="far fa-star" data-val="2"></i>
+              <i class="far fa-star" data-val="3"></i>
+              <i class="far fa-star" data-val="4"></i>
+              <i class="far fa-star" data-val="5"></i>
+            </div>
+            <input type="hidden" id="gr-rating" value="0">
+          </div>
+          <div class="wp-group" style="grid-column:1/-1;">
+            <label class="wp-label">Review Title *</label>
+            <input type="text" id="gr-title" class="wp-input" placeholder="Summary of your experience">
+          </div>
+          <div class="wp-group" style="grid-column:1/-1;">
+            <label class="wp-label">Your Review *</label>
+            <textarea id="gr-text" class="wp-textarea" placeholder="Tell us about your experience..."></textarea>
+          </div>
+        </div>
+        <button id="gr-submit" class="wp-submit" style="max-width:280px; margin-top:1rem;">
+          <i class="fas fa-paper-plane"></i> Submit Review
+        </button>
+        <div id="gr-msg" style="margin-top:.75rem;font-size:.85rem"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Croshine</h3>
+        <p>Handmade crochet items crafted with love and sustainable materials from Dagupan City, Philippines.</p>
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#" aria-label="Etsy"><i class="fab fa-etsy"></i></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="products.html">All Products</a></li>
+          <li><a href="products.html#accessories">Accessories</a></li>
+          <li><a href="products.html#home-decor">Home Decor</a></li>
+          <li><a href="products.html#toys">Toys &amp; Amigurumi</a></li>
+          <li><a href="products.html#wearables">Wearables</a></li>
+          <li><a href="custom-order.html">Custom Orders</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="care-instruction.html">Care Instructions</a></li>
+          <li><a href="shipping-and-returns.html">Shipping &amp; Returns</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Contact</h3>
+        <p><i class="fas fa-envelope"></i> maru.aguilon.up@gmail.com</p>
+        <p><i class="fas fa-phone"></i> (+63) 968 207 1568</p>
+        <p><i class="fas fa-map-marker-alt"></i> 123 Lucao Street, Dagupan City</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Croshine. All rights reserved. Made with <i class="fas fa-heart" style="color:#D4A5C9;font-size:.75em"></i> in Dagupan City.</p>
+    </div>
+  </footer>
+
+  <script src="js/croshine.js"></script>
+  <script>
+    // Helpful button toggle
+    document.querySelectorAll('.helpful-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        this.classList.toggle('active');
+      });
+    });
+
+    // Pagination buttons (visual only)
+    document.querySelectorAll('.pg-btn:not(.disabled)').forEach(btn => {
+      btn.addEventListener('click', function() {
+        if (!this.querySelector('i')) {
+          document.querySelectorAll('.pg-btn').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

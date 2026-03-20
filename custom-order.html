@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Orders - Croshine</title>
+    <meta name="description" content="Request a custom crochet item tailored to your preferences. Fill out our form to get started on your personalized creation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ── CUSTOM ORDER PAGE ─────────────────────── */
+        .co-hero {
+            background: linear-gradient(135deg, var(--color-dark-bg) 0%, #3a1a32 100%);
+            padding: 72px var(--container-padding) 64px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .co-hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 70% 40%, rgba(212,165,201,.15) 0%, transparent 60%),
+                        radial-gradient(ellipse at 20% 80%, rgba(184,164,212,.1) 0%, transparent 50%);
+        }
+        .co-hero-inner { position: relative; max-width: 640px; margin: 0 auto; }
+        .co-hero-badge {
+            display: inline-flex; align-items: center; gap: .5rem;
+            background: rgba(212,165,201,.15);
+            border: 1px solid rgba(212,165,201,.3);
+            color: var(--color-primary);
+            font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+            padding: .45rem 1.1rem; border-radius: var(--radius-pill);
+            margin-bottom: 1.25rem;
+        }
+        .co-hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            font-weight: 500; color: #fff; line-height: 1.1; margin-bottom: .75rem;
+        }
+        .co-hero h1 em { font-style: italic; color: var(--color-primary); }
+        .co-hero p { color: rgba(255,255,255,.55); font-size: 1.05rem; }
+
+        .how-section {
+            background: var(--color-light-bg);
+            border-bottom: 1px solid var(--color-border);
+            padding: 4rem var(--container-padding);
+        }
+        .how-inner { max-width: var(--container-max-width); margin: 0 auto; }
+        .how-header { text-align: center; margin-bottom: 3rem; }
+        .how-header h2 { font-family: var(--font-display); font-size: 2rem; color: var(--color-primary-dark); margin-bottom: .4rem; }
+        .how-header p { color: var(--color-text-light); font-size: .95rem; }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0;
+            position: relative;
+        }
+        .steps-grid::before {
+            content: '';
+            position: absolute;
+            top: 28px; left: calc(10% + 28px); right: calc(10% + 28px);
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-primary-light), var(--color-primary), var(--color-primary-light));
+            z-index: 0;
+        }
+        .step-item {
+            display: flex; flex-direction: column; align-items: center; text-align: center;
+            padding: 0 .75rem; position: relative; z-index: 1;
+        }
+        .step-bubble {
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            background: var(--color-card-bg);
+            border: 2.5px solid var(--color-primary);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; color: var(--color-primary-dark);
+            margin-bottom: 1rem;
+            box-shadow: 0 0 0 6px var(--color-light-bg);
+            transition: all var(--transition-medium);
+        }
+        .step-item:hover .step-bubble {
+            background: var(--color-primary-dark);
+            color: #fff;
+            border-color: var(--color-primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(155,94,135,.25), 0 0 0 6px var(--color-light-bg);
+        }
+        .step-num-label { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-primary-dark); margin-bottom: .35rem; }
+        .step-title { font-size: .92rem; font-weight: 600; color: var(--color-text); margin-bottom: .3rem; }
+        .step-desc { font-size: .8rem; color: var(--color-text-light); line-height: 1.55; }
+
+        .co-body {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 3.5rem var(--container-padding) 5rem;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .co-form-card {
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        .co-form-header {
+            background: linear-gradient(135deg, var(--color-primary-light), #ede8f8);
+            padding: 2rem 2.5rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .co-form-header h2 { font-family: var(--font-display); font-size: 1.7rem; color: var(--color-primary-dark); margin-bottom: .3rem; }
+        .co-form-header p { font-size: .875rem; color: var(--color-text-light); }
+        .co-form-body { padding: 2.5rem; }
+
+        .fsec { margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px dashed var(--color-border); }
+        .fsec:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .fsec-title {
+            display: flex; align-items: center; gap: .6rem;
+            font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+            color: var(--color-primary-dark); margin-bottom: 1.25rem;
+        }
+        .fsec-title i {
+            width: 28px; height: 28px;
+            background: var(--color-primary-light);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: .8rem;
+        }
+
+        .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+        .fg { display: flex; flex-direction: column; gap: .4rem; }
+        .fg.full { grid-column: 1 / -1; }
+        .fg label { font-size: .78rem; font-weight: 600; color: var(--color-text); letter-spacing: .02em; }
+        .fg label span { color: var(--color-primary-dark); }
+        .fg input, .fg select, .fg textarea {
+            padding: .65rem .95rem;
+            border: 1.5px solid var(--color-border);
+            border-radius: var(--radius-md);
+            background: var(--color-background);
+            font-family: var(--font-body);
+            font-size: .875rem;
+            color: var(--color-text);
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+        .fg input:focus, .fg select:focus, .fg textarea:focus {
+            outline: none;
+            border-color: var(--color-primary-dark);
+            box-shadow: 0 0 0 3px rgba(155,94,135,.12);
+            background: #fff;
+        }
+        .fg textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+        .fg .hint { font-size: .76rem; color: var(--color-text-lighter); margin-top: .1rem; }
+
+        .color-swatches { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
+        .swatch {
+            width: 28px; height: 28px; border-radius: 50%;
+            cursor: pointer; border: 2.5px solid transparent;
+            transition: all var(--transition-fast);
+            position: relative;
+        }
+        .swatch:hover { border-color: var(--color-dark-bg); transform: scale(1.18); }
+
+        .fg-check { display: flex; align-items: flex-start; gap: .65rem; }
+        .fg-check input[type="checkbox"] { width: 17px; height: 17px; flex-shrink: 0; margin-top: 2px; accent-color: var(--color-primary-dark); }
+        .fg-check label { font-size: .84rem; color: var(--color-text-light); font-weight: 400; }
+
+        .co-submit-row {
+            display: flex; gap: 1rem; align-items: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--color-border);
+            margin-top: 2rem;
+        }
+        .btn-submit {
+            flex: 1; padding: .9rem 1.5rem;
+            background: var(--color-dark-bg); color: #fff;
+            border: none; border-radius: var(--radius-pill);
+            font-family: var(--font-body); font-size: .95rem; font-weight: 600;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: .5rem;
+            transition: all var(--transition-fast);
+        }
+        .btn-submit:hover { background: var(--color-primary-dark); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(155,94,135,.3); }
+        .btn-reset {
+            padding: .9rem 1.5rem;
+            background: transparent; color: var(--color-text-light);
+            border: 1.5px solid var(--color-border); border-radius: var(--radius-pill);
+            font-family: var(--font-body); font-size: .875rem;
+            cursor: pointer; transition: all var(--transition-fast);
+        }
+        .btn-reset:hover { border-color: var(--color-text-light); color: var(--color-text); }
+
+        .co-sidebar { display: flex; flex-direction: column; gap: 1.5rem; position: sticky; top: calc(var(--header-height) + 1.5rem); }
+        .info-card { background: var(--color-card-bg); border: 1px solid var(--color-border); border-radius: 20px; padding: 1.75rem; box-shadow: var(--shadow-sm); }
+        .info-card-title { font-family: var(--font-display); font-size: 1.2rem; color: var(--color-primary-dark); margin-bottom: 1.1rem; }
+
+        .price-rows { display: flex; flex-direction: column; gap: .6rem; }
+        .price-row { display: flex; justify-content: space-between; align-items: center; padding: .65rem .85rem; background: var(--color-light-bg); border-radius: var(--radius-md); font-size: .84rem; }
+        .price-row .item { color: var(--color-text); font-weight: 500; }
+        .price-row .range { color: var(--color-primary-dark); font-weight: 600; font-size: .82rem; }
+
+        .tl-items { display: flex; flex-direction: column; gap: .75rem; }
+        .tl-item { display: flex; gap: .75rem; align-items: flex-start; }
+        .tl-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-primary); flex-shrink: 0; margin-top: 6px; }
+        .tl-item p { font-size: .83rem; color: var(--color-text-light); line-height: 1.55; margin: 0; }
+        .tl-item strong { display: block; color: var(--color-text); font-size: .85rem; margin-bottom: .1rem; }
+
+        .faq-list { display: flex; flex-direction: column; gap: .5rem; }
+        .faq-q { background: var(--color-light-bg); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
+        .faq-q-btn {
+            width: 100%; display: flex; justify-content: space-between; align-items: center;
+            padding: .9rem 1.1rem; background: none; border: none; cursor: pointer;
+            font-family: var(--font-body); font-size: .875rem; font-weight: 600;
+            color: var(--color-text); text-align: left;
+        }
+        .faq-q-btn i { color: var(--color-primary-dark); transition: transform var(--transition-fast); font-size: .8rem; flex-shrink: 0; }
+        .faq-q.open .faq-q-btn i { transform: rotate(180deg); }
+        .faq-q.open .faq-q-btn { color: var(--color-primary-dark); }
+        .faq-ans { max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .35s ease; font-size: .83rem; color: var(--color-text-light); line-height: 1.65; padding: 0 1.1rem; }
+        .faq-q.open .faq-ans { max-height: 200px; padding: 0 1.1rem .9rem; }
+
+        .examples-section { background: var(--color-dark-bg); padding: 4rem var(--container-padding); }
+        .examples-inner { max-width: var(--container-max-width); margin: 0 auto; }
+        .examples-header { text-align: center; margin-bottom: 2.5rem; }
+        .examples-header h2 { font-family: var(--font-display); font-size: 2rem; color: #fff; margin-bottom: .4rem; }
+        .examples-header p { color: rgba(255,255,255,.45); font-size: .9rem; }
+        .examples-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+        .ex-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 20px; overflow: hidden; transition: transform var(--transition-medium), box-shadow var(--transition-medium); }
+        .ex-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,.3); }
+        .ex-img { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
+        .ex-img.e1 { background: linear-gradient(135deg, #3a1a32, #6b2d5e); }
+        .ex-img.e2 { background: linear-gradient(135deg, #1a2a3a, #2d5e6b); }
+        .ex-img.e3 { background: linear-gradient(135deg, #2a3a1a, #5e6b2d); }
+        .ex-img.e4 { background: linear-gradient(135deg, #3a2a1a, #6b5e2d); }
+        .ex-cap { padding: 1.1rem; }
+        .ex-cap h3 { font-size: .9rem; font-weight: 600; color: #fff; margin-bottom: .3rem; }
+        .ex-cap p { font-size: .78rem; color: rgba(255,255,255,.45); line-height: 1.5; }
+
+        @media (max-width: 960px) {
+            .co-body { grid-template-columns: 1fr; }
+            .co-sidebar { position: static; }
+            .steps-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+            .steps-grid::before { display: none; }
+            .examples-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 600px) {
+            .frow { grid-template-columns: 1fr; }
+            .co-form-body { padding: 1.5rem; }
+            .co-form-header { padding: 1.5rem; }
+            .steps-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+                        <circle cx="25" cy="25" r="20" stroke="#F1C0E8" stroke-width="2" fill="none"/>
+                        <path d="M15 25C15 25 20 15 25 25C30 35 35 25 35 25" stroke="#F1C0E8" stroke-width="2" fill="none"/>
+                        <path d="M15 20C15 20 20 30 25 20C30 10 35 20 35 20" stroke="#F1C0E8" stroke-width="2" fill="none"/>
+                    </svg>
+                    <span>Croshine</span>
+                </a>
+            </div>
+            <nav>
+                <ul class="main-nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="custom-order.html" class="active">Custom Orders</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="account.html" class="icon-link"><i class="fas fa-user"></i></a>
+                <a href="cart.html" class="icon-link"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+            </div>
+            <div class="mobile-menu-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </header>
+
+    <section class="breadcrumb">
+        <div class="breadcrumb-container">
+            <a href="index.html">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Custom Orders</span>
+        </div>
+    </section>
+
+    <main>
+
+        <!-- HERO -->
+        <div class="co-hero">
+            <div class="co-hero-inner">
+                <div class="co-hero-badge"><i class="fas fa-magic"></i> Made Just for You</div>
+                <h1>Your Vision,<br><em>Our Craft</em></h1>
+                <p>Tell us what you dream of — we'll crochet it into reality, one stitch at a time.</p>
+            </div>
+        </div>
+
+        <!-- HOW IT WORKS -->
+        <section class="how-section">
+            <div class="how-inner">
+                <div class="how-header">
+                    <h2>How It Works</h2>
+                    <p>From your idea to your doorstep — a simple 5-step process</p>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-item">
+                        <div class="step-bubble"><i class="fas fa-file-alt"></i></div>
+                        <div class="step-num-label">Step 1</div>
+                        <div class="step-title">Submit Request</div>
+                        <div class="step-desc">Fill out the form with your vision, colors, and details</div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-bubble"><i class="fas fa-tag"></i></div>
+                        <div class="step-num-label">Step 2</div>
+                        <div class="step-title">Get a Quote</div>
+                        <div class="step-desc">We reply within 48 hours with a price and timeline</div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-bubble"><i class="fas fa-check-circle"></i></div>
+                        <div class="step-num-label">Step 3</div>
+                        <div class="step-title">Approve & Pay</div>
+                        <div class="step-desc">Confirm the quote and pay a 50% deposit to begin</div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-bubble"><i class="fas fa-hands"></i></div>
+                        <div class="step-num-label">Step 4</div>
+                        <div class="step-title">Crafting</div>
+                        <div class="step-desc">We craft your piece and send progress photos along the way</div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-bubble"><i class="fas fa-box-open"></i></div>
+                        <div class="step-num-label">Step 5</div>
+                        <div class="step-title">Delivery</div>
+                        <div class="step-desc">Final payment and careful shipping straight to you</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORM + SIDEBAR -->
+        <div class="co-body">
+
+            <!-- FORM -->
+            <div class="co-form-card">
+                <div class="co-form-header">
+                    <h2>Custom Order Request</h2>
+                    <p>The more detail you share, the better we can bring your vision to life.</p>
+                </div>
+                <div class="co-form-body">
+                    <form id="co-form">
+
+                        <div class="fsec">
+                            <div class="fsec-title"><i class="fas fa-user"></i> Contact Information</div>
+                            <div class="frow">
+                                <div class="fg">
+                                    <label>Full Name <span>*</span></label>
+                                    <input type="text" placeholder="e.g. Maria Santos" required>
+                                </div>
+                                <div class="fg">
+                                    <label>Email Address <span>*</span></label>
+                                    <input type="email" placeholder="you@email.com" required>
+                                </div>
+                                <div class="fg">
+                                    <label>Phone Number</label>
+                                    <input type="tel" placeholder="+63 9XX XXX XXXX">
+                                </div>
+                                <div class="fg">
+                                    <label>Where did you find us?</label>
+                                    <select>
+                                        <option value="">Select one</option>
+                                        <option>Facebook</option>
+                                        <option>Instagram</option>
+                                        <option>Friend / Word of mouth</option>
+                                        <option>Google Search</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="fsec">
+                            <div class="fsec-title"><i class="fas fa-pencil-alt"></i> Item Details</div>
+                            <div class="frow">
+                                <div class="fg">
+                                    <label>Type of Item <span>*</span></label>
+                                    <select required>
+                                        <option value="">Select an item type</option>
+                                        <option>Bag / Tote</option>
+                                        <option>Hat / Beanie</option>
+                                        <option>Amigurumi / Toy</option>
+                                        <option>Home Décor</option>
+                                        <option>Wearable / Clothing</option>
+                                        <option>Accessories</option>
+                                        <option>Other (specify below)</option>
+                                    </select>
+                                </div>
+                                <div class="fg">
+                                    <label>Size / Dimensions</label>
+                                    <input type="text" placeholder="e.g. adult medium, 12×16 inches">
+                                </div>
+                                <div class="fg full">
+                                    <label>Preferred Colors <span>*</span></label>
+                                    <input type="text" id="color-input" placeholder="e.g. pastel pink, cream, lavender" required>
+                                    <div class="color-swatches">
+                                        <div class="swatch" style="background:#F9B8C8" title="Blush Pink" onclick="addColor('Blush Pink')"></div>
+                                        <div class="swatch" style="background:#D4A5C9" title="Soft Plum" onclick="addColor('Soft Plum')"></div>
+                                        <div class="swatch" style="background:#B8A4D4" title="Lavender" onclick="addColor('Lavender')"></div>
+                                        <div class="swatch" style="background:#A8C4E8" title="Baby Blue" onclick="addColor('Baby Blue')"></div>
+                                        <div class="swatch" style="background:#88DFC8" title="Mint Green" onclick="addColor('Mint Green')"></div>
+                                        <div class="swatch" style="background:#F5D8B8" title="Peach" onclick="addColor('Peach')"></div>
+                                        <div class="swatch" style="background:#FFFBEA" title="Cream" onclick="addColor('Cream')"></div>
+                                        <div class="swatch" style="background:#1E1418" title="Deep Dark" onclick="addColor('Deep Dark')"></div>
+                                    </div>
+                                    <div class="hint">Click swatches to add colors, or just type your own above</div>
+                                </div>
+                                <div class="fg full">
+                                    <label>Detailed Description <span>*</span></label>
+                                    <textarea placeholder="Describe your item in as much detail as possible — patterns, textures, special features, intended use, or who it's for." required></textarea>
+                                </div>
+                                <div class="fg full">
+                                    <label>Reference Images / Links</label>
+                                    <textarea rows="2" placeholder="Share Pinterest links, Instagram posts, or any image URLs that show what you have in mind."></textarea>
+                                    <div class="hint">Visual references help us understand your vision much better.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="fsec">
+                            <div class="fsec-title"><i class="fas fa-calendar-alt"></i> Timeline & Budget</div>
+                            <div class="frow">
+                                <div class="fg">
+                                    <label>Do you have a deadline?</label>
+                                    <input type="date">
+                                </div>
+                                <div class="fg">
+                                    <label>Budget Range</label>
+                                    <select>
+                                        <option value="">Select a range</option>
+                                        <option>Under ₱100</option>
+                                        <option>₱100 – ₱300</option>
+                                        <option>₱300 – ₱600</option>
+                                        <option>₱600 – ₱1,000</option>
+                                        <option>Over ₱1,000</option>
+                                    </select>
+                                </div>
+                                <div class="fg">
+                                    <label>Quantity</label>
+                                    <input type="number" min="1" value="1" placeholder="How many pieces?">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="fsec">
+                            <div class="fsec-title"><i class="fas fa-comment-dots"></i> Additional Information</div>
+                            <div class="fg">
+                                <label>Anything else we should know?</label>
+                                <textarea rows="3" placeholder="Special packaging, gift messages, material allergies, or any other requests."></textarea>
+                            </div>
+                            <div style="margin-top:1rem;" class="fg-check">
+                                <input type="checkbox" id="updates" checked>
+                                <label for="updates">Send me email updates on my custom order progress</label>
+                            </div>
+                        </div>
+
+                        <div class="co-submit-row">
+                            <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Submit Request</button>
+                            <button type="reset" class="btn-reset">Clear Form</button>
+                        </div>
+                        <div id="co-msg" style="margin-top:1rem; font-size:.875rem;"></div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- SIDEBAR -->
+            <aside class="co-sidebar">
+                <div class="info-card">
+                    <div class="info-card-title">💰 Pricing Guide</div>
+                    <div class="price-rows">
+                        <div class="price-row"><span class="item">Accessories</span><span class="range">₱100 – ₱300</span></div>
+                        <div class="price-row"><span class="item">Hats & Beanies</span><span class="range">₱200 – ₱450</span></div>
+                        <div class="price-row"><span class="item">Tote Bags</span><span class="range">₱300 – ₱600</span></div>
+                        <div class="price-row"><span class="item">Amigurumi Toys</span><span class="range">₱350 – ₱800</span></div>
+                        <div class="price-row"><span class="item">Home Décor</span><span class="range">₱400 – ₱1,000+</span></div>
+                        <div class="price-row"><span class="item">Custom Wearables</span><span class="range">₱500 – ₱1,200+</span></div>
+                    </div>
+                    <p style="font-size:.75rem; color:var(--color-text-lighter); margin-top:.85rem; line-height:1.5;">Final pricing depends on complexity, size, and materials. Confirmed when we send your quote.</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-title">⏱ Typical Timelines</div>
+                    <div class="tl-items">
+                        <div class="tl-item"><div class="tl-dot"></div><p><strong>Simple items (accessories, hats)</strong>1 – 2 weeks after deposit</p></div>
+                        <div class="tl-item"><div class="tl-dot"></div><p><strong>Medium items (totes, toys)</strong>2 – 3 weeks after deposit</p></div>
+                        <div class="tl-item"><div class="tl-dot"></div><p><strong>Complex / large pieces</strong>3 – 6 weeks after deposit</p></div>
+                        <div class="tl-item"><div class="tl-dot"></div><p><strong>Our response time</strong>Within 48 hours of your request</p></div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-title">❓ Quick FAQ</div>
+                    <div class="faq-list">
+                        <div class="faq-q">
+                            <button class="faq-q-btn">Can I request changes mid-process? <i class="fas fa-chevron-down"></i></button>
+                            <div class="faq-ans">Minor tweaks are usually fine — we send progress photos to keep you in the loop. Major changes may affect the timeline and cost, which we'll always discuss first.</div>
+                        </div>
+                        <div class="faq-q">
+                            <button class="faq-q-btn">How does payment work? <i class="fas fa-chevron-down"></i></button>
+                            <div class="faq-ans">We collect a 50% deposit to start work, and the remaining 50% before shipping. We accept GCash, bank transfer, and other local methods.</div>
+                        </div>
+                        <div class="faq-q">
+                            <button class="faq-q-btn">Do you offer refunds on custom orders? <i class="fas fa-chevron-down"></i></button>
+                            <div class="faq-ans">Since items are made specifically for you, refunds aren't available once production starts. That's why we send updates throughout the process.</div>
+                        </div>
+                        <div class="faq-q">
+                            <button class="faq-q-btn">What materials do you use? <i class="fas fa-chevron-down"></i></button>
+                            <div class="faq-ans">We use premium eco-friendly yarns and hypoallergenic stuffing. If you have preferences or allergies, mention them in your request.</div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- EXAMPLES -->
+        <section class="examples-section">
+            <div class="examples-inner">
+                <div class="examples-header">
+                    <h2>Custom Work Gallery</h2>
+                    <p>A taste of the one-of-a-kind pieces we've crafted for our customers</p>
+                </div>
+                <div class="examples-grid">
+                    <div class="ex-card">
+                        <div class="ex-img e1">🐶</div>
+                        <div class="ex-cap"><h3>Custom Pet Portrait</h3><p>Crocheted wall hanging of a customer's beloved dog</p></div>
+                    </div>
+                    <div class="ex-card">
+                        <div class="ex-img e2">🧸</div>
+                        <div class="ex-cap"><h3>Family of Bears</h3><p>Amigurumi bears with matching outfits for a family of four</p></div>
+                    </div>
+                    <div class="ex-card">
+                        <div class="ex-img e3">🎁</div>
+                        <div class="ex-cap"><h3>Wedding Gift Blanket</h3><p>Personalized blanket with the couple's names and wedding date</p></div>
+                    </div>
+                    <div class="ex-card">
+                        <div class="ex-img e4">👜</div>
+                        <div class="ex-cap"><h3>Bridesmaid Tote Set</h3><p>Custom matching totes in requested colors for a bridal party</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Croshine</h3>
+                <p>Handmade crochet items crafted with love and sustainable materials.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#" aria-label="Etsy"><i class="fab fa-etsy"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="products.html#accessories">Accessories</a></li>
+                    <li><a href="products.html#home-decor">Home Decor</a></li>
+                    <li><a href="products.html#toys">Toys & Amigurumi</a></li>
+                    <li><a href="products.html#wearables">Wearables</a></li>
+                    <li><a href="custom-order.html">Custom Orders</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Information</h3>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="credits.html">Credits</a></li>
+                    <li><a href="care-instruction.html">Care Instructions</a></li>
+                    <li><a href="shipping-and-returns.html">Shipping & Returns</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-envelope"></i> maru.aguilon.up@gmail.com</p>
+                <p><i class="fas fa-phone"></i> (+63) 968 207 1568</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Lucao Street, Dagupan City</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Croshine. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/croshine.js"></script>
+    <script>
+        function addColor(name) {
+            const input = document.getElementById('color-input');
+            const val = input.value.trim();
+            input.value = val ? val + ', ' + name : name;
+        }
+        document.querySelectorAll('.faq-q-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const parent = this.closest('.faq-q');
+                const isOpen = parent.classList.contains('open');
+                document.querySelectorAll('.faq-q').forEach(q => q.classList.remove('open'));
+                if (!isOpen) parent.classList.add('open');
+            });
+        });
+        document.getElementById('co-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const msg = document.getElementById('co-msg');
+            msg.style.color = 'var(--color-success)';
+            msg.innerHTML = '<i class="fas fa-check-circle"></i> Your request has been submitted! We\'ll get back to you within 48 hours.';
+            this.reset();
+        });
+    </script>
+</body>
+</html>

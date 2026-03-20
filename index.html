@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Croshine — Handmade Crochet</title>
+  <meta name="description" content="Handmade crochet items crafted with love. Accessories, home decor, toys, and wearables made from sustainable materials.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ── INDEX PAGE STYLES ───────────────────────── */
+
+    /* Hero */
+    .hero {
+      min-height: 88vh;
+      background: #1E1418;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://i.etsystatic.com/20826081/r/il/ab38d7/2885618165/il_570xN.2885618165_5rmn.jpg');
+      background-size: cover; background-position: center;
+      opacity: .2;
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(30,20,24,.95) 0%, rgba(30,20,24,.5) 55%, transparent 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: var(--container-max-width);
+      margin: 0 auto;
+      padding: 100px var(--container-padding);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 5rem;
+      align-items: center;
+      width: 100%;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .72rem; font-weight: 600; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--color-primary);
+      margin-bottom: 1.25rem;
+    }
+    .hero-eyebrow::before { content: ''; width: 28px; height: 1.5px; background: var(--color-primary); display: block; }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5.5vw, 5.25rem);
+      font-weight: 500; line-height: 1.06; color: #fff;
+      margin-bottom: 1.5rem; letter-spacing: -.02em;
+    }
+    .hero h1 em { font-style: italic; color: var(--color-primary); }
+    .hero-desc { font-size: 1.05rem; color: rgba(255,255,255,.58); line-height: 1.8; margin-bottom: 2.5rem; max-width: 420px; }
+    .hero-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+    .btn-hero-primary {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: #fff; color: var(--color-dark-bg); padding: .85rem 1.85rem;
+      border-radius: var(--radius-pill); font-weight: 600; font-size: .9rem;
+      transition: all var(--transition-fast);
+    }
+    .btn-hero-primary:hover { background: var(--color-primary); color: var(--color-dark-bg); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,165,201,.3); }
+    .btn-hero-secondary {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: transparent; color: rgba(255,255,255,.72); padding: .85rem 1.5rem;
+      border-radius: var(--radius-pill); font-size: .9rem;
+      border: 1.5px solid rgba(255,255,255,.2); transition: all var(--transition-fast);
+    }
+    .btn-hero-secondary:hover { border-color: rgba(255,255,255,.5); color: #fff; }
+    .hero-stats { display: flex; gap: 2.5rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,.1); }
+    .hero-stat-num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 600; color: #fff; display: block; line-height: 1; }
+    .hero-stat-label { font-size: .72rem; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .08em; margin-top: .2rem; display: block; }
+
+    .hero-visual { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .hero-card { border-radius: 16px; overflow: hidden; position: relative; }
+    .hero-card:first-child { margin-top: 2.5rem; }
+    .hero-card-img { aspect-ratio: 3/4; background-size: cover; background-position: center; transition: transform .6s ease; }
+    .hero-card:hover .hero-card-img { transform: scale(1.05); }
+    .hero-card-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 1.5rem 1rem .9rem;
+      background: linear-gradient(to top, rgba(30,20,24,.85), transparent);
+    }
+    .hero-card-overlay span { font-size: .7rem; color: rgba(255,255,255,.55); text-transform: uppercase; letter-spacing: .06em; display: block; }
+    .hero-card-overlay strong { font-size: .9rem; color: #fff; font-weight: 600; }
+
+    /* Trust bar */
+    .trust-bar { background: var(--color-primary-dark); padding: .7rem 0; overflow: hidden; }
+    .trust-bar-track { display: flex; gap: 3rem; animation: marquee 24s linear infinite; width: max-content; }
+    .trust-bar-item { display: flex; align-items: center; gap: .55rem; font-size: .73rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: rgba(255,255,255,.8); white-space: nowrap; }
+    .trust-bar-item i { font-size: .85rem; color: rgba(255,255,255,.55); }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Section helpers */
+    .sec { padding: 6rem var(--container-padding); }
+    .sec-label { display: inline-flex; align-items: center; gap: 8px; font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--color-primary-dark); margin-bottom: .6rem; }
+    .sec-label::before { content: ''; width: 20px; height: 1.5px; background: currentColor; display: block; }
+    .sec-title { font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.75rem); font-weight: 500; line-height: 1.1; margin: 0; }
+    .sec-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem; max-width: var(--container-max-width); margin-inline: auto; }
+    .link-more { font-size: .85rem; font-weight: 500; color: var(--color-text-light); display: inline-flex; align-items: center; gap: .4rem; transition: color var(--transition-fast); }
+    .link-more:hover { color: var(--color-primary-dark); }
+
+    /* Categories */
+    .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; max-width: var(--container-max-width); margin: 0 auto; }
+    .cat-card { border-radius: 18px; overflow: hidden; position: relative; aspect-ratio: 3/4; display: block; background: var(--color-light-bg); }
+    .cat-card-img { width: 100%; height: 100%; background-size: cover; background-position: center; transition: transform .5s ease; }
+    .cat-card:hover .cat-card-img { transform: scale(1.07); }
+    .cat-card-body { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.75rem 1.25rem 1rem; background: linear-gradient(to top, rgba(30,20,24,.82), transparent); }
+    .cat-card-body span { display: block; font-size: .7rem; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .3rem; }
+    .cat-card-body h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 500; color: #fff; margin: 0; }
+    .cat-chip { position: absolute; top: 1rem; right: 1rem; background: rgba(255,255,255,.12); backdrop-filter: blur(6px); color: #fff; font-size: .7rem; font-weight: 600; padding: .3rem .7rem; border-radius: var(--radius-pill); opacity: 0; transform: translateY(-4px); transition: all var(--transition-fast); }
+    .cat-card:hover .cat-chip { opacity: 1; transform: none; }
+
+    /* Featured grid */
+    .feat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; max-width: var(--container-max-width); margin: 0 auto; }
+
+    /* About split */
+    .about-split { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; }
+    .about-split-img { background: url('https://i.etsystatic.com/20826081/r/il/ab38d7/2885618165/il_570xN.2885618165_5rmn.jpg') center/cover; position: relative; }
+    .about-split-img::after { content: ''; position: absolute; inset: 0; background: rgba(30,20,24,.2); }
+    .about-split-text { background: var(--color-dark-bg); padding: 5rem 4.5rem; display: flex; flex-direction: column; justify-content: center; }
+    .about-split-text .sec-label { color: var(--color-primary); }
+    .about-split-text .sec-label::before { background: var(--color-primary); }
+    .about-split-text h2 { font-family: var(--font-display); font-size: clamp(1.9rem, 3vw, 3rem); font-weight: 500; color: #fff; margin-bottom: 1.25rem; line-height: 1.15; }
+    .about-split-text p { color: rgba(255,255,255,.55); line-height: 1.85; font-size: .95rem; margin-bottom: 2rem; }
+    .pillars { display: flex; gap: 1.5rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+    .pillar { display: flex; align-items: center; gap: .5rem; font-size: .8rem; color: rgba(255,255,255,.5); }
+    .pillar i { color: var(--color-primary); }
+    .btn-about { display: inline-flex; align-items: center; gap: .5rem; background: var(--color-primary); color: var(--color-dark-bg); padding: .85rem 2rem; border-radius: var(--radius-pill); font-weight: 600; font-size: .875rem; transition: all var(--transition-fast); width: fit-content; }
+    .btn-about:hover { background: var(--color-primary-light); transform: translateY(-2px); color: var(--color-dark-bg); }
+
+    /* Testimonials */
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; max-width: var(--container-max-width); margin: 0 auto; }
+    .testi-card { background: var(--color-card-bg); border: 1px solid var(--color-border); border-radius: 20px; padding: 2rem; position: relative; overflow: hidden; }
+    .testi-card::before { content: '\201C'; font-family: var(--font-display); font-size: 6rem; line-height: .75; color: var(--color-primary-light); position: absolute; top: .75rem; left: 1.25rem; pointer-events: none; }
+    .testi-stars { color: #C9962E; font-size: .8rem; display: flex; gap: 2px; margin-bottom: 1rem; }
+    .testi-text { font-size: .925rem; color: var(--color-text-light); line-height: 1.8; margin-bottom: 1.5rem; position: relative; z-index: 1; }
+    .testi-author { display: flex; align-items: center; gap: .75rem; border-top: 1px solid var(--color-border-light); padding-top: 1.1rem; }
+    .testi-av { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .82rem; color: var(--color-dark-bg); flex-shrink: 0; }
+    .testi-name { font-size: .875rem; font-weight: 600; color: var(--color-text); line-height: 1.2; }
+    .testi-role { font-size: .75rem; color: var(--color-text-lighter); }
+
+    /* Newsletter */
+    .nl-section { background: linear-gradient(135deg, var(--color-dark-bg), #3a1a32); padding: 5.5rem var(--container-padding); position: relative; overflow: hidden; text-align: center; }
+    .nl-section::before { content: ''; position: absolute; top: -30%; right: -5%; width: 480px; height: 480px; border-radius: 50%; background: radial-gradient(circle, rgba(212,165,201,.1) 0%, transparent 70%); pointer-events: none; }
+    .nl-inner { max-width: 520px; margin: 0 auto; position: relative; }
+    .nl-inner .sec-label { justify-content: center; color: var(--color-primary); }
+    .nl-inner .sec-label::before { background: var(--color-primary); }
+    .nl-inner h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.75rem); font-weight: 500; color: #fff; margin-bottom: .75rem; }
+    .nl-inner > p { color: rgba(255,255,255,.5); font-size: .95rem; margin-bottom: 2rem; }
+    .nl-form { display: flex; gap: .5rem; max-width: 420px; margin: 0 auto; }
+    .nl-form input { flex: 1; padding: .8rem 1.25rem; border-radius: var(--radius-pill); border: 1.5px solid rgba(255,255,255,.15); background: rgba(255,255,255,.08); color: #fff; font-size: .875rem; }
+    .nl-form input::placeholder { color: rgba(255,255,255,.35); }
+    .nl-form input:focus { outline: none; border-color: var(--color-primary); }
+    .nl-form button { background: var(--color-primary); color: var(--color-dark-bg); border: none; padding: .8rem 1.5rem; border-radius: var(--radius-pill); font-weight: 600; font-size: .875rem; cursor: pointer; transition: all var(--transition-fast); white-space: nowrap; }
+    .nl-form button:hover { background: var(--color-primary-light); transform: translateY(-1px); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-content { grid-template-columns: 1fr; gap: 2.5rem; padding: 70px var(--container-padding); }
+      .hero-visual { display: none; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .feat-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-split { grid-template-columns: 1fr; }
+      .about-split-img { min-height: 300px; }
+      .about-split-text { padding: 3rem 2rem; }
+      .testi-grid { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
+    }
+    @media (max-width: 540px) {
+      .cat-grid { gap: .65rem; }
+      .feat-grid { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+      .nl-form { flex-direction: column; }
+      .nl-form button { width: 100%; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <a href="index.html">
+          <svg width="34" height="34" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="25" cy="25" r="20" stroke="#D4A5C9" stroke-width="2" fill="none"/>
+            <path d="M15 25C15 25 20 15 25 25C30 35 35 25 35 25" stroke="#D4A5C9" stroke-width="2.2" fill="none"/>
+            <path d="M15 20C15 20 20 30 25 20C30 10 35 20 35 20" stroke="#9B5E87" stroke-width="2.2" fill="none"/>
+          </svg>
+          <span>Croshine</span>
+        </a>
+      </div>
+      <nav>
+        <ul class="main-nav">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="custom-order.html">Custom Orders</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="user-actions">
+        <a href="account.html" class="icon-link"><i class="fas fa-user"></i></a>
+        <a href="cart.html" class="icon-link"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></a>
+      </div>
+      <div class="mobile-menu-toggle"><i class="fas fa-bars"></i></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-text">
+          <p class="hero-eyebrow">Handmade in Dagupan City</p>
+          <h1>Crafted with<br><em>love &amp; yarn</em></h1>
+          <p class="hero-desc">Each Croshine piece is made one stitch at a time — sustainable, unique, and yours to keep or gift.</p>
+          <div class="hero-actions">
+            <a href="products.html" class="btn-hero-primary"><i class="fas fa-shopping-bag"></i> Shop Now</a>
+            <a href="custom-order.html" class="btn-hero-secondary"><i class="fas fa-wand-magic-sparkles"></i> Custom Order</a>
+          </div>
+          <div class="hero-stats">
+            <div><span class="hero-stat-num">12+</span><span class="hero-stat-label">Products</span></div>
+            <div><span class="hero-stat-num">186</span><span class="hero-stat-label">Reviews</span></div>
+            <div><span class="hero-stat-num">4.8★</span><span class="hero-stat-label">Rating</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-card-img" style="background-image:url('https://i.etsystatic.com/40877264/r/il/2f8d5f/6020461948/il_570xN.6020461948_h5p9.jpg')"></div>
+            <div class="hero-card-overlay"><span>Bestseller</span><strong>Pastel Tote Bag</strong></div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-img" style="background-image:url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe19c9qfk9kzOBDqGf7UXo0FvYnopPLSK8nw&s')"></div>
+            <div class="hero-card-overlay"><span>New Arrival</span><strong>Bunny Amigurumi</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <div class="trust-bar">
+      <div class="trust-bar-track">
+        <span class="trust-bar-item"><i class="fas fa-leaf"></i> Eco-Friendly Materials</span>
+        <span class="trust-bar-item"><i class="fas fa-hand-holding-heart"></i> 100% Handmade</span>
+        <span class="trust-bar-item"><i class="fas fa-truck"></i> Free Shipping Over PHP 50</span>
+        <span class="trust-bar-item"><i class="fas fa-undo"></i> 30-Day Returns</span>
+        <span class="trust-bar-item"><i class="fas fa-star"></i> 4.8 / 5 Rating</span>
+        <span class="trust-bar-item"><i class="fas fa-paint-brush"></i> Custom Orders Welcome</span>
+        <span class="trust-bar-item"><i class="fas fa-leaf"></i> Eco-Friendly Materials</span>
+        <span class="trust-bar-item"><i class="fas fa-hand-holding-heart"></i> 100% Handmade</span>
+        <span class="trust-bar-item"><i class="fas fa-truck"></i> Free Shipping Over PHP 50</span>
+        <span class="trust-bar-item"><i class="fas fa-undo"></i> 30-Day Returns</span>
+        <span class="trust-bar-item"><i class="fas fa-star"></i> 4.8 / 5 Rating</span>
+        <span class="trust-bar-item"><i class="fas fa-paint-brush"></i> Custom Orders Welcome</span>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <section class="sec" style="background:var(--color-background)">
+      <div class="sec-header">
+        <div><p class="sec-label">Browse</p><h2 class="sec-title">Shop by Category</h2></div>
+        <a href="products.html" class="link-more">All products <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="cat-grid">
+        <a href="products.html#accessories" class="cat-card">
+          <div class="cat-card-img accessories-img"></div>
+          <div class="cat-card-body"><span>3 items</span><h3>Accessories</h3></div>
+          <span class="cat-chip">Shop →</span>
+        </a>
+        <a href="products.html#home-decor" class="cat-card">
+          <div class="cat-card-img home-decor-img"></div>
+          <div class="cat-card-body"><span>3 items</span><h3>Home Decor</h3></div>
+          <span class="cat-chip">Shop →</span>
+        </a>
+        <a href="products.html#toys" class="cat-card">
+          <div class="cat-card-img toys-img"></div>
+          <div class="cat-card-body"><span>3 items</span><h3>Toys &amp; Amigurumi</h3></div>
+          <span class="cat-chip">Shop →</span>
+        </a>
+        <a href="products.html#wearables" class="cat-card">
+          <div class="cat-card-img wearables-img"></div>
+          <div class="cat-card-body"><span>3 items</span><h3>Wearables</h3></div>
+          <span class="cat-chip">Shop →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="sec" style="background:var(--color-light-bg)">
+      <div class="sec-header">
+        <div><p class="sec-label">Handpicked</p><h2 class="sec-title">Featured Products</h2></div>
+        <a href="products.html" class="link-more">View all <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="feat-grid">
+        <article class="product-card">
+          <div class="product-img product1-img"></div>
+          <div class="product-details">
+            <h3>Pastel Rainbow Tote Bag</h3>
+            <p class="price">PHP 35.99</p>
+            <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(42)</span></div>
+            <a href="product-detail-1.html" class="btn secondary-btn">View Details</a>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-img product2-img"></div>
+          <div class="product-details">
+            <h3>Flower Coasters (Set of 4)</h3>
+            <p class="price">PHP 18.50</p>
+            <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(28)</span></div>
+            <a href="product-detail-4.html" class="btn secondary-btn">View Details</a>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-img product3-img"></div>
+          <div class="product-details">
+            <h3>Bunny Amigurumi Toy</h3>
+            <p class="price">PHP 24.99</p>
+            <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>(36)</span></div>
+            <a href="product-detail-7.html" class="btn secondary-btn">View Details</a>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-img product4-img"></div>
+          <div class="product-details">
+            <h3>Pastel Beanie Hat</h3>
+            <p class="price">PHP 22.75</p>
+            <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(51)</span></div>
+            <a href="product-detail-10.html" class="btn secondary-btn">View Details</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT SPLIT -->
+    <section class="about-split">
+      <div class="about-split-img"></div>
+      <div class="about-split-text">
+        <p class="sec-label">Our Story</p>
+        <h2>Handmade with Love, Every Stitch</h2>
+        <p>Founded in 2023 in Dagupan City, Croshine was built on the belief that handmade items carry a warmth no machine can replicate. Every piece is crafted from sustainable cotton yarn — thoughtfully designed for you or someone you love.</p>
+        <div class="pillars">
+          <div class="pillar"><i class="fas fa-leaf"></i> Sustainable</div>
+          <div class="pillar"><i class="fas fa-heart"></i> Handmade</div>
+          <div class="pillar"><i class="fas fa-star"></i> Quality-First</div>
+        </div>
+        <a href="custom-order.html" class="btn-about"><i class="fas fa-magic"></i> Request Custom Piece</a>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="sec" style="background:var(--color-background)">
+      <div style="text-align:center;margin-bottom:3rem;max-width:var(--container-max-width);margin-inline:auto">
+        <p class="sec-label" style="justify-content:center">What they say</p>
+        <h2 class="sec-title">Customer Reviews</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="testi-text">"The quality of my custom tote bag exceeded all expectations! Colors are vibrant and the stitching is absolutely perfect. I'll definitely be ordering again."</p>
+          <div class="testi-author"><div class="testi-av">S</div><div><div class="testi-name">Sarah L.</div><div class="testi-role">Verified buyer</div></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="testi-text">"I bought an amigurumi bunny for my daughter's birthday and she absolutely loves it! The craftsmanship is incredible and it's so soft to the touch."</p>
+          <div class="testi-author"><div class="testi-av">M</div><div><div class="testi-name">Michael T.</div><div class="testi-role">Verified buyer</div></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+          <p class="testi-text">"The crochet plant hangers look perfect in my apartment. Such a unique touch to my home decor — quality is truly amazing and arrived so well packaged."</p>
+          <div class="testi-author"><div class="testi-av">E</div><div><div class="testi-name">Emma R.</div><div class="testi-role">Verified buyer</div></div></div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem;max-width:var(--container-max-width);margin-inline:auto">
+        <a href="reviews.html" class="btn outline-btn">Read All Reviews <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="nl-section">
+      <div class="nl-inner">
+        <p class="sec-label">Stay in touch</p>
+        <h2>Join Our Community</h2>
+        <p>Get new product drops, crochet inspiration, and exclusive offers — straight to your inbox.</p>
+        <form class="nl-form newsletter-form">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Croshine</h3>
+        <p>Handmade crochet items crafted with love and sustainable materials from Dagupan City, Philippines.</p>
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#" aria-label="Etsy"><i class="fab fa-etsy"></i></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="products.html">All Products</a></li>
+          <li><a href="products.html#accessories">Accessories</a></li>
+          <li><a href="products.html#home-decor">Home Decor</a></li>
+          <li><a href="products.html#toys">Toys &amp; Amigurumi</a></li>
+          <li><a href="products.html#wearables">Wearables</a></li>
+          <li><a href="custom-order.html">Custom Orders</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="care-instruction.html">Care Instructions</a></li>
+          <li><a href="shipping-and-returns.html">Shipping &amp; Returns</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Contact</h3>
+        <p><i class="fas fa-envelope"></i> maru.aguilon.up@gmail.com</p>
+        <p><i class="fas fa-phone"></i> (+63) 968 207 1568</p>
+        <p><i class="fas fa-map-marker-alt"></i> 123 Lucao Street, Dagupan City</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Croshine. All rights reserved. Made with <i class="fas fa-heart" style="color:#D4A5C9;font-size:.75em"></i> in Dagupan City.</p>
+    </div>
+  </footer>
+
+  <script src="js/croshine.js"></script>
+</body>
+</html>

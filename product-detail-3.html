@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone Pouch - Croshine</title>
+    <meta name="description" content="Handmade crochet phone pouch with pastel design. Stylish protection for your smartphone with a convenient carry strap.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+                        <circle cx="25" cy="25" r="20" stroke="#F1C0E8" stroke-width="2" fill="none"/>
+                        <path d="M15 25C15 25 20 15 25 25C30 35 35 25 35 25" stroke="#F1C0E8" stroke-width="2" fill="none"/>
+                        <path d="M15 20C15 20 20 30 25 20C30 10 35 20 35 20" stroke="#F1C0E8" stroke-width="2" fill="none"/>
+                    </svg>
+                    <span>Croshine</span>
+                </a>
+            </div>
+            <nav>
+                <ul class="main-nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html" class="active">Products</a></li>
+                    <li><a href="custom-order.html">Custom Orders</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="account.html" class="icon-link"><i class="fas fa-user"></i></a>
+                <a href="cart.html" class="icon-link"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="breadcrumb">
+            <div class="breadcrumb-container">
+                <a href="index.html">Home</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="products.html">Products</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="products.html#accessories">Accessories</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Phone Pouch</span>
+            </div>
+        </section>
+
+        <section class="product-detail">
+            <div class="product-detail-container">
+                <div class="product-images">
+                    <div class="main-image">
+                        <div class="product3-img-large"></div>
+                    </div>
+                    <div class="thumbnail-images">
+                        <div class="thumbnail product3-img-thumb active"></div>
+                        <div class="thumbnail product3-img-thumb2"></div>
+                        <div class="thumbnail product3-img-thumb3"></div>
+                        <div class="thumbnail product3-img-thumb4"></div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h1>Phone Pouch</h1>
+                    <div class="product-meta">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(36 reviews)</span>
+                        </div>
+                        <p class="product-availability"><i class="fas fa-check"></i> In Stock</p>
+                    </div>
+                    <p class="product-price">PHP 19.50</p>
+                    <div class="product-description">
+                        <p>A stylish and protective handcrafted phone pouch featuring a pastel design. Made from soft acrylic yarn, this pouch keeps your phone safe from scratches and minor bumps while adding a touch of handmade charm.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check-circle"></i> Handmade with love</li>
+                            <li><i class="fas fa-check-circle"></i> Soft acrylic yarn</li>
+                            <li><i class="fas fa-check-circle"></i> Fits most smartphone sizes</li>
+                            <li><i class="fas fa-check-circle"></i> Button closure</li>
+                            <li><i class="fas fa-check-circle"></i> Optional wrist strap</li>
+                            <li><i class="fas fa-check-circle"></i> Hand wash only</li>
+                        </ul>
+                    </div>
+                    <div class="product-options">
+                        <div class="option-group">
+                            <label for="color">Color:</label>
+                            <div class="color-options">
+                                <div class="color-option pastel-rainbow active" title="Pastel Rainbow"></div>
+                                <div class="color-option pastel-blue" title="Pastel Blue"></div>
+                                <div class="color-option pastel-pink" title="Pastel Pink"></div>
+                                <div class="color-option pastel-green" title="Pastel Green"></div>
+                            </div>
+                        </div>
+                        <div class="option-group">
+                            <label for="quantity">Quantity:</label>
+                            <div class="quantity-selector">
+                                <button class="quantity-btn minus" aria-label="Decrease quantity"><i class="fas fa-minus"></i></button>
+                                <input type="number" id="quantity" min="1" value="1" max="10">
+                                <button class="quantity-btn plus" aria-label="Increase quantity"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <a href="cart.html" class="btn primary-btn"><i class="fas fa-shopping-cart"></i> Add to Cart</a>
+                        <button class="btn outline-btn wishlist-btn"><i class="far fa-heart"></i> Add to Wishlist</button>
+                    </div>
+                    <div class="product-additional-info">
+                        <div class="info-item">
+                            <i class="fas fa-truck"></i>
+                            <p>Free shipping on orders over PHP 50</p>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-undo"></i>
+                            <p>30-day return policy</p>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <p>Secure checkout</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-tabs">
+            <div class="tabs-container">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="description">Description</button>
+                    <button class="tab-btn" data-tab="details">Details</button>
+                    <button class="tab-btn" data-tab="reviews">Reviews</button>
+                </div>
+                <div class="tab-content active" id="description">
+                    <h2>Product Description</h2>
+                    <p>Our Phone Pouch is a stylish and practical accessory that keeps your smartphone protected while showcasing your love for handcrafted items. Each pouch is lovingly made using soft acrylic yarn in delightful pastel colors.</p>
+                    <p>Perfect for everyday use, this phone pouch protects your device from scratches, dust, and minor bumps. The secure button closure ensures your phone stays safely inside, while the optional wrist strap provides convenient carrying when you're on the go.</p>
+                    <p>This phone pouch makes an excellent gift for friends and family who appreciate handmade accessories with practical functionality. It's also a wonderful way to add a touch of handcrafted charm to your everyday tech essentials.</p>
+                </div>
+                <div class="tab-content" id="details">
+                    <h2>Product Details</h2>
+                    <table class="details-table">
+                        <tr>
+                            <th>Materials</th>
+                            <td>Premium acrylic yarn, soft and durable</td>
+                        </tr>
+                        <tr>
+                            <th>Dimensions</th>
+                            <td>Approximately 6" height x 3.5" width</td>
+                        </tr>
+                        <tr>
+                            <th>Closure</th>
+                            <td>Button closure</td>
+                        </tr>
+                        <tr>
+                            <th>Weight</th>
+                            <td>2 oz</td>
+                        </tr>
+                        <tr>
+                            <th>Care Instructions</th>
+                            <td>Hand wash with cold water. Lay flat to dry.</td>
+                        </tr>
+                        <tr>
+                            <th>Production Time</th>
+                            <td>1-2 business days before shipping</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="tab-content" id="reviews">
+                    <div class="reviews-header">
+                        <h2>Customer Reviews</h2>
+                        <div class="overall-rating">
+                            <div class="rating-number">5.0</div>
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="review-count">Based on 36 reviews</div>
+                        </div>
+                    </div>
+                    <div class="review-list">
+                        <div class="review">
+                            <div class="review-header">
+                                <div class="reviewer">
+                                    <div class="reviewer-initial">A</div>
+                                    <div class="reviewer-name">Alex P.</div>
+                                </div>
+                                <div class="review-date">October 8, 2023</div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h3 class="review-title">Perfect fit for my smartphone!</h3>
+                            <p class="review-text">This phone pouch is exactly what I needed. It fits my iPhone perfectly, and the craftsmanship is excellent. The button closure keeps my phone secure, and the optional wrist strap is very handy when I'm out and about. Highly recommended!</p>
+                        </div>
+                        <div class="review">
+                            <div class="review-header">
+                                <div class="reviewer">
+                                    <div class="reviewer-initial">R</div>
+                                    <div class="reviewer-name">Ryan M.</div>
+                                </div>
+                                <div class="review-date">September 22, 2023</div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h3 class="review-title">Great protection and cute design</h3>
+                            <p class="review-text">I bought this for my daughter's first smartphone, and she absolutely loves it! The pouch provides good protection from scratches, and the pastel design is very cute. The pouch is well-made and durable - worth every penny!</p>
+                        </div>
+                        <div class="review">
+                            <div class="review-header">
+                                <div class="reviewer">
+                                    <div class="reviewer-initial">T</div>
+                                    <div class="reviewer-name">Taylor S.</div>
+                                </div>
+                                <div class="review-date">August 15, 2023</div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h3 class="review-title">Unique and practical!</h3>
+                            <p class="review-text">I get so many compliments on this phone pouch! It's both stylish and functional - keeps my phone protected and adds a unique touch to my accessories. The crocheting is beautifully done with even stitches. I'll definitely be ordering more for gifts!</p>
+                        </div>
+                    </div>
+                    <div class="review-pagination">
+                        <a href="#" class="pagination-arrow disabled"><i class="fas fa-chevron-left"></i></a>
+                        <a href="#" class="pagination-number active">1</a>
+                        <a href="#" class="pagination-number">2</a>
+                        <a href="#" class="pagination-number">3</a>
+                        <a href="#" class="pagination-arrow"><i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="related-products">
+            <h2>You May Also Like</h2>
+            <div class="product-slider">
+                <article class="product-card">
+                    <div class="product-img product6-img"></div>
+                    <div class="product-details">
+                        <h3>Phone Pouch</h3>
+                        <p class="price">PHP 19.50</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(36)</span>
+                        </div>
+                        <a href="product-detail-3.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-img product5-img"></div>
+                    <div class="product-details">
+                        <h3>Floral Headband</h3>
+                        <p class="price">PHP 16.99</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(27)</span>
+                        </div>
+                        <a href="product-detail-2.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-img product2-img"></div>
+                    <div class="product-details">
+                        <h3>Flower Coasters (Set of 4)</h3>
+                        <p class="price">PHP 18.50</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(28)</span>
+                        </div>
+                        <a href="product-detail-4.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-img product4-img"></div>
+                    <div class="product-details">
+                        <h3>Pastel Beanie Hat</h3>
+                        <p class="price">PHP 22.75</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(51)</span>
+                        </div>
+                        <a href="product-detail-10.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Croshine</h3>
+                <p>Handmade crochet items crafted with love and sustainable materials.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#" aria-label="Etsy"><i class="fab fa-etsy"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="products.html#accessories">Accessories</a></li>
+                    <li><a href="products.html#home-decor">Home Decor</a></li>
+                    <li><a href="products.html#toys">Toys & Amigurumi</a></li>
+                    <li><a href="products.html#wearables">Wearables</a></li>
+                    <li><a href="custom-order.html">Custom Orders</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Information</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="credits.html">Credits</a></li>
+                    <li><a href="#">Care Instructions</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-envelope"></i> maru.aguilon.up@gmail.com</p>
+                <p><i class="fas fa-phone"></i> (+63) 968 207 1568</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Lucao Street, Dagupan City</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Croshine. All rights reserved.</p>
+        </div>
+    </footer>
+<script src="js/croshine.js"></script>
+</body>
+</html>
